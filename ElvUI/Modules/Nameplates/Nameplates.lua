@@ -839,10 +839,15 @@ local discoveryFrames,discoveryIndex
 local discoverySeen=setmetatable({},{__mode="k"})
 local function findNewPlate()
     if not discoveryFrames then
+        local monitor=_G.MortoizeStabilityMonitor
+        local token=monitor and monitor.running and monitor:Begin("ElvUI.nameplates.snapshot")
         discoveryFrames={WorldGetChildren(WorldFrame)};discoveryIndex=1
+        if token then monitor:Finish(token) end
         lastChildern=#discoveryFrames
     end
     local started=debugprofilestop and debugprofilestop() or 0
+    local monitor=_G.MortoizeStabilityMonitor
+    local token=monitor and monitor.running and monitor:Begin("ElvUI.nameplates.scan")
     local visited=0
     while discoveryIndex<=#discoveryFrames do
         local frame=discoveryFrames[discoveryIndex];discoveryIndex=discoveryIndex+1;visited=visited+1
@@ -856,6 +861,7 @@ local function findNewPlate()
         end
         if visited>=128 or debugprofilestop and debugprofilestop()-started>=0.5 then break end
     end
+    if token then monitor:Finish(token) end
     if discoveryIndex>#discoveryFrames then discoveryFrames=nil;discoveryIndex=nil end
 end
 
@@ -865,6 +871,8 @@ function NP:OnUpdate()
 		findNewPlate()
 	end
 
+    local monitor=_G.MortoizeStabilityMonitor
+    local token=monitor and monitor.running and monitor:Begin("ElvUI.nameplates.visible")
 	for frame in pairs(NP.VisiblePlates) do
 		if hasTarget then
 			frame.alpha = frame:GetParent():GetAlpha()
@@ -887,6 +895,7 @@ function NP:OnUpdate()
 			NP:Update_HealthColor(frame)
 		end
 	end
+    if token then monitor:Finish(token) end
 end
 
 function NP:CheckRaidIcon(frame)

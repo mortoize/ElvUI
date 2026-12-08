@@ -1311,6 +1311,9 @@ function E:Initialize()
 	end
 
 	if GetCVar("scriptProfile") ~= "1" then
+		local monitor=_G.MortoizeStabilityMonitor
+		local phase=monitor and monitor.running and monitor:Begin("ElvUI.gc.initialize")
 		collectgarbage("collect")
+		if phase then monitor:Finish(phase) end
 	end
 end

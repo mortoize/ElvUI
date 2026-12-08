@@ -113,7 +113,10 @@ local function sortByMemoryOrCPU(a, b)
 end
 
 local function UpdateMemory()
+	local monitor=_G.MortoizeStabilityMonitor
+	local phase=monitor and monitor.running and monitor:Begin("ElvUI.memory-refresh")
 	UpdateAddOnMemoryUsage()
+	if phase then monitor:Finish(phase) end
 
 	local totalMemory = 0
 	for i = 1, #memoryTable do
@@ -152,7 +155,10 @@ end
 
 local function OnClick(_, btn)
 	if IsModifierKeyDown() then
+		local monitor=_G.MortoizeStabilityMonitor
+		local phase=monitor and monitor.running and monitor:Begin("ElvUI.gc.system-click")
 		collectgarbage("collect")
+		if phase then monitor:Finish(phase) end
 		ResetCPUUsage()
 	elseif btn == "LeftButton" then
 		ToggleGameMenuFrame()

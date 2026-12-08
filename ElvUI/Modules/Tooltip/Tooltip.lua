@@ -350,6 +350,41 @@ function TT:ShowInspectInfo(tt, unit, r, g, b)
 		end
 	end
 
+	-- Automatic Shift inspection belongs to InspectData's single native queue.
+	local service=E.InspectData
+	if service and service.initialized and service.tooltipQueueVersion==1 then
+		local record,state=service:GetCharacter(unit)
+		if record and state=="U" and record.guid==GUID and record.specName and GetTime and
+			(time()-record.stamp)<60 then
+			local total,items=0,0
+			for i=1,#inventorySlots do
+				local link=record.equipment[GetInventorySlotInfo(inventorySlots[i])]
+				local level=link and select(4,GetItemInfo(link))
+				if level and level>0 then total=total+level;items=items+1 end
+			end
+			inspectCache[GUID]={time=GetTime(),specName=record.specName,itemLevel=items>0 and E:Round(total/items,2) or 0}
+			tt:AddDoubleLine(L["Talent Specialization:"],record.specName,nil,nil,nil,r,g,b)
+			tt:AddDoubleLine(L["Item Level:"],inspectCache[GUID].itemLevel,nil,nil,nil,1,1,1)
+			return
+		end
+		self.inspectTooltipUnit=unit;service:WatchTooltip(self,unit)
+		if not self.sharedInspectCallback then
+			self.sharedInspectCallback=true
+			service:RegisterCallback(self,function(owner,event,id)
+				if event~="UPDATE" or not IsShiftKeyDown() or not GameTooltip:IsShown() then return end
+				local _,shown=GameTooltip:GetUnit()
+				if shown and UnitGUID(shown)==id and owner.inspectTooltipUnit and UnitGUID(owner.inspectTooltipUnit)==id then
+					GameTooltip:SetUnit(shown)
+				end
+			end)
+		end
+		if not self.sharedInspectHide then
+			self.sharedInspectHide=true
+			GameTooltip:HookScript("OnHide",function()service:WatchTooltip(TT,nil);TT.inspectTooltipUnit=nil end)
+		end
+		return
+	end
+
 	if InspectFrame and InspectFrame.unit then
 		if UnitIsUnit(InspectFrame.unit, unit) then
 			self.lastGUID = GUID
@@ -363,6 +398,11 @@ function TT:ShowInspectInfo(tt, unit, r, g, b)
 end
 
 function TT:GameTooltip_OnTooltipSetUnit(tt)
+	local shared=E.InspectData
+	if shared and shared.tooltipQueueVersion==1 and not IsShiftKeyDown() then
+		shared:WatchTooltip(self,nil);self.inspectTooltipUnit=nil
+	end
+
 	local isShiftKeyDown = IsShiftKeyDown()
 	local isControlKeyDown = IsControlKeyDown()
 
