@@ -62,3 +62,6 @@ jobs:
 
     - name: Luacheck
       run: .luarocks/bin/luacheck . -q
+
+    - name: ElvUI option condition regressions (Lua 5.1)
+      run: .lua/bin/lua .github/scripts/tests/test-options-conditions.lua

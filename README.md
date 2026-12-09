@@ -1,3 +1,13 @@
+# ElvUI 2026.12.9
+
+[Download stable installer](https://github.com/mortoize/ElvUI/releases/download/v2026.12.9/ElvUI-Mortoize-2026.12.9.zip) · [Maintenance release notes](MORTOIZE_RELEASE.md)
+
+Correct native Totem and timestamp-color option guards; retain the reviewed tooltip/nameplate/chat-bubble and startup repairs.
+
+Upstream documentation and original author/license notices follow.
+
+---
+
 [![Game Version](https://img.shields.io/badge/wow-3.3.5-blue.svg)](https://github.com/ElvUI-WotLK)
 [![Discord](https://discordapp.com/api/guilds/259362419372064778/widget.png?style=shield)](https://discord.gg/UXSc7nt)
 [![GitHub Actions](https://github.com/ElvUI-WotLK/ElvUI/workflows/lint/badge.svg?branch=master&event=push)](https://github.com/ElvUI-WotLK/ElvUI/actions?query=workflow%3Alint+branch%3Amaster)

@@ -29,3 +29,5 @@ README.md           export-ignore
 # Textures
 *.blp           binary
 *.tga           binary
+# Preserve audited installer/source bytes on every platform.
+* -text
