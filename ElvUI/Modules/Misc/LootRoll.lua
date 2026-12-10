@@ -14,6 +14,7 @@ local DressUpItemLink = DressUpItemLink
 local GetLootRollItemInfo = GetLootRollItemInfo
 local GetLootRollItemLink = GetLootRollItemLink
 local GetLootRollTimeLeft = GetLootRollTimeLeft
+local GetTime = GetTime
 local IsModifiedClick = IsModifiedClick
 local ResetCursor = ResetCursor
 local RollOnLoot = RollOnLoot
@@ -28,6 +29,24 @@ local POSITION = "TOP"
 local FRAME_WIDTH, FRAME_HEIGHT = 328, 28
 
 M.RollBars = {}
+M.nativeRollOwnerBridge = 1
+local terminal, terminalOrder = {}, {}
+local function rollOwner(id)
+	local api = _G.MortoizeGuildDKPRaidLootAPI
+	if not api then return IsAddOnLoaded and IsAddOnLoaded('ElvUI_GuildDKP') and 'MANUAL' or 'NONE' end
+	local ok, caps = pcall(api.GetCapabilities)
+	if not ok or type(caps) ~= 'table' or caps.api ~= 1 or caps.nativeRollOwner ~= 1 then return 'MANUAL' end
+	local success, result = pcall(api.GetNativeRollHandling, id)
+	if not success or type(result) ~= 'table' then return 'MANUAL' end
+	return result.state == 'NONE' and 'NONE' or result.state == 'DKP' and 'DKP' or 'MANUAL'
+end
+local function terminalRoll(id)
+	if not terminal[id] then
+		if #terminalOrder >= 64 then terminal[table.remove(terminalOrder, 1)] = nil end
+		terminalOrder[#terminalOrder + 1] = id
+	end
+	terminal[id] = GetTime() + 2
+end
 
 local locale = GetLocale()
 local rollMessages = locale == "deDE" and {
@@ -155,6 +174,8 @@ local function buttonOnLeave()
 end
 
 local function buttonOnClick(self)
+	local api = _G.MortoizeGuildDKPRaidLootAPI
+	if api and type(api.NotifyManualRoll) == 'function' then pcall(api.NotifyManualRoll, self.parent.rollID, self.rollType) end
 	RollOnLoot(self.parent.rollID, self.rollType)
 end
 
@@ -238,7 +259,9 @@ local function itemOnClick(self)
 end
 
 local function statusbarOnUpdate(self)
-	local timeLeft = GetLootRollTimeLeft(self.parent.rollID)
+	if not self.parent.rollID then return end
+	local timeLeft = tonumber(GetLootRollTimeLeft(self.parent.rollID)) or 0
+	if timeLeft <= 0 then M:CANCEL_LOOT_ROLL(nil, self.parent.rollID); return end
 	if timeLeft < 0 or timeLeft > self.parent.rollTime then
 		timeLeft = 0
 	else
@@ -373,11 +396,14 @@ function M:GetFrame()
 end
 
 function M:START_LOOT_ROLL(_, rollID, rollTime)
+	if terminal[rollID] and terminal[rollID] > GetTime() then return end
+	if not rollTime or rollTime <= 0 or (tonumber(GetLootRollTimeLeft(rollID)) or 0) <= 0 then return end
+	for _, bar in ipairs(self.RollBars) do if bar.rollID == rollID then return end end
+	local texture, name, count, quality, bindOnPickUp, canNeed, canGreed, canDisenchant, reasonNeed, reasonGreed, reasonDisenchant, deSkillRequired = GetLootRollItemInfo(rollID)
+	if not name or not count or not ITEM_QUALITY_COLORS[quality] then return end
 	local f = self:GetFrame()
 	f.rollID = rollID
 	f.rollTime = rollTime
-
-	local texture, name, count, quality, bindOnPickUp, canNeed, canGreed, canDisenchant, reasonNeed, reasonGreed, reasonDisenchant, deSkillRequired = GetLootRollItemInfo(rollID)
 
 	f.itemButton.icon:SetTexture(texture)
 	f.itemButton.rollID = rollID
@@ -407,7 +433,7 @@ function M:START_LOOT_ROLL(_, rollID, rollTime)
 
 	AlertFrame_FixAnchors()
 
-	if E.db.general.autoRoll and E.mylevel == MAX_PLAYER_LEVEL and quality == 2 and not bindOnPickUp then
+	if E.db.general.autoRoll and E.mylevel == MAX_PLAYER_LEVEL and quality == 2 and not bindOnPickUp and rollOwner(rollID) == 'NONE' then
 		if canDisenchant then
 			RollOnLoot(rollID, 3)
 		else
@@ -417,10 +443,11 @@ function M:START_LOOT_ROLL(_, rollID, rollTime)
 end
 
 function M:CANCEL_LOOT_ROLL(_, rollID)
+	terminalRoll(rollID)
+	E:StaticPopup_Hide("CONFIRM_LOOT_ROLL", rollID)
 	for _, frame in ipairs(self.RollBars) do
 		if frame.rollID == rollID then
 			self:ReleaseFrame(frame)
-			E:StaticPopup_Hide("CONFIRM_LOOT_ROLL", self.rollID)
 			break
 		end
 	end

@@ -65,3 +65,6 @@ jobs:
 
     - name: ElvUI option condition regressions (Lua 5.1)
       run: .lua/bin/lua .github/scripts/tests/test-options-conditions.lua
+
+    - name: ElvUI loot ownership and roll lifecycle regressions (Lua 5.1)
+      run: .lua/bin/lua .github/scripts/tests/test-loot-roll.lua

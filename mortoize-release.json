@@ -620,10 +620,12 @@
     "ElvUI_OptionsUI/UnitFrames.lua"
   ],
   "tests": [
-    ".github/scripts/tests/test-options-conditions.lua"
+    ".github/scripts/tests/test-options-conditions.lua",
+    ".github/scripts/tests/test-loot-roll.lua"
   ],
   "test_cases": {
-    ".github/scripts/tests/test-options-conditions.lua": 6
+    ".github/scripts/tests/test-options-conditions.lua": 6,
+    ".github/scripts/tests/test-loot-roll.lua": 6
   },
   "native_versions": {
     "ElvUI": "6.09",
