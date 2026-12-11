@@ -17,4 +17,4 @@ Settings\Load_Config.xml
 Core\Load_Core.xml
 Layout\Load_Layout.xml
 Modules\Load_Modules.xml
-## X-Mortoize-Release: 2026.12.9
+## X-Mortoize-Release: 2026.12.11-RC1

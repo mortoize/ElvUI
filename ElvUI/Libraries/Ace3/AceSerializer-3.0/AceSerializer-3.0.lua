@@ -11,7 +11,7 @@
 -- @class file
 -- @name AceSerializer-3.0
 -- @release $Id$
-local MAJOR,MINOR = "AceSerializer-3.0", 3
+local MAJOR,MINOR = "AceSerializer-3.0", 4
 local AceSerializer, oldminor = LibStub:NewLibrary(MAJOR, MINOR)
 
 if not AceSerializer then return end
@@ -163,7 +163,7 @@ end
 --
 -- Callers are expected to pcall(DeserializeValue) to trap errors
 
-local function DeserializeValue(iter,single,ctl,data)
+local function DeserializeValue(iter,single,ctl,data,decodeString)
 
 	if not single then
 		ctl,data = iter()
@@ -181,7 +181,11 @@ local function DeserializeValue(iter,single,ctl,data)
 	local res
 
 	if ctl=="^S" then
-		res = gsub(data, "~.", DeserializeStringHelper)
+		if decodeString then
+			res = decodeString(data, DeserializeStringHelper)
+		else
+			res = gsub(data, "~.", DeserializeStringHelper)
+		end
 	elseif ctl=="^N" then
 		res = DeserializeNumberHelper(data)
 		if not res then
@@ -211,12 +215,12 @@ local function DeserializeValue(iter,single,ctl,data)
 		while true do
 			ctl,data = iter()
 			if ctl=="^t" then break end	-- ignore ^t's data
-			k = DeserializeValue(iter,true,ctl,data)
+			k = DeserializeValue(iter,true,ctl,data,decodeString)
 			if k==nil then
 				error("Invalid AceSerializer table format (no table end marker)")
 			end
 			ctl,data = iter()
-			v = DeserializeValue(iter,true,ctl,data)
+			v = DeserializeValue(iter,true,ctl,data,decodeString)
 			if v==nil then
 				error("Invalid AceSerializer table format (no table end marker)")
 			end
@@ -227,7 +231,7 @@ local function DeserializeValue(iter,single,ctl,data)
 	end
 
 	if not single then
-		return res,DeserializeValue(iter)
+		return res,DeserializeValue(iter,nil,nil,nil,decodeString)
 	else
 		return res
 	end
@@ -249,6 +253,21 @@ function AceSerializer:Deserialize(str)
 
 	return pcall(DeserializeValue, iter)
 end
+
+-- Optional caller-owned coroutine entry (wire revision stays 1).
+-- The caller owns sanitation/tokenization and must run this unprotected entry
+-- through coroutine.resume. Default Deserialize above remains protected.
+-- Passing the original escape helper preserves the existing string grammar;
+-- callers may split its work into bounded chunks and yield between them.
+function AceSerializer:DeserializeIterator(iter, decodeString)
+	local ctl = iter()
+	if not ctl or ctl~="^1" then
+		return false, "Supplied data is not AceSerializer data (rev 1)"
+	end
+	return true, DeserializeValue(iter,nil,nil,nil,decodeString)
+end
+AceSerializer.iteratorDeserializeVersion = 1
+AceSerializer.iteratorDeserializeOwner = AceSerializer.Deserialize
 
 
 ----------------------------------------
