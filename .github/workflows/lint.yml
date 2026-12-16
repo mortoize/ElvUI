@@ -4,9 +4,15 @@ on:
   push:
     paths:
       - '.github/workflows/**.yml'
+      - '.luacheckrc'
+      - 'Development/lint_gate.py'
+      - 'Development/lint-baseline.json'
       - '**.lua'
   pull_request:
     paths:
+      - '.luacheckrc'
+      - 'Development/lint_gate.py'
+      - 'Development/lint-baseline.json'
       - '**.lua'
 
 jobs:
