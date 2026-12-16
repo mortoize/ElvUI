@@ -1,6 +1,6 @@
 # ElvUI7 candidate compatibility
 
-This feature candidate belongs to cohort **2026.12.16-Mortoize-ElvUI7-RC1**.
+Core feature candidate: **2026.12.16-Mortoize-RC2**, build **2026.12.16-Mortoize-ElvUI7-RC2**.
 It targets original WotLK 3.3.5a (12340 / Interface 30300), Lua 5.1 and LuaJIT.
 
 When using ElvUI, install all three directories from the same Mortoize ElvUI
@@ -14,8 +14,17 @@ Pinned source family:
 - [AddOnSkins 1.07, BigTerrick 9e11ca10](https://github.com/BigTerrick/ElvUI_AddOnSkins/commit/9e11ca1097472a1ae058306b474bd3e2505aad6c)
 - [Enhanced 1.06, BigTerrick 973e3cd1](https://github.com/BigTerrick/ElvUI_Enhanced/commit/973e3cd1c3f84494aa4feb3265db6369bff98fb7)
 
-Use the candidate cohort together; do not combine arbitrary old plugin ZIPs
-with the new core. Exact installer and file SHA256 values are recorded in the
+The three core roots must have the same build. The reviewed companion RC1
+packages remain compatible; their release labels need not match this RC2.
+Compatibility depends on API/schema capabilities. Legacy profile providers may
+register a pure `RegisterLegacyInputAdapter(owner, version, normalize)` callback
+when `ProfileMigration.legacyInputAdapters == 1`. It receives a detached legacy
+profile plus scalar hints before conversion; private/global scopes and the
+original raw migration archive remain owned by the core. Unrecognized alias
+collisions still reject before writes. Register during addon load, before native
+DB initialization. This optional extension keeps the existing Stage schema1.
+
+Exact installer and file SHA256 values are recorded in the
 deployment receipt. Native upstream Version fields are retained in forks;
 `X-Mortoize-Release` identifies the maintained fork candidate.
 

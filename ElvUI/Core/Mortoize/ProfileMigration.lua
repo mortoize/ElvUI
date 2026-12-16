@@ -1,6 +1,7 @@
 -- Mortoize original-WotLK profile migration, API1. Pure Stage never writes live data.
 local E,L,V,P,G=unpack(ElvUI)
-local M={schema=1}
+local M={schema=1,legacyInputAdapters=1}
+local inputAdapters,inputAdapterOrder={},{}
 local function copy(v,seen,budget,depth)
  depth=depth or 0;if depth>128 then error('depth-budget')end
  local t=type(v)
@@ -317,7 +318,27 @@ function M:Context()
   native=function(bundle)native(E,facade(bundle))end,
   dev=function(bundle)E:DBConvertDev(facade(bundle),true)end}
 end
-function M:Stage(input,context)return self.stage(input,context or self:Context())end
+-- A provider may recognize and normalize ONLY its own detached legacy profile.
+-- Registration happens while addons load, before native DB initialization.
+-- Shared scopes and the original archive are never exposed to the adapter.
+function M:RegisterLegacyInputAdapter(owner,version,normalize)
+ if type(owner)~='string'or owner==''or type(version)~='number'or version<1 or type(normalize)~='function'then error('invalid-legacy-input-adapter',0)end
+ local existing=inputAdapters[owner]
+ if existing and existing.version~=version then error('legacy-input-adapter-version-conflict:'..owner,0)end
+ if not existing then inputAdapterOrder[#inputAdapterOrder+1]=owner end
+ inputAdapters[owner]={version=version,normalize=normalize}
+ return true
+end
+function M:Stage(input,context)
+ context=context or self:Context()
+ if type(input)=='table'and input.schema==1 and input.family=='elvui6'and type(input.profile)=='table'and #inputAdapterOrder>0 then
+  local detached=copy(input);detached.profile=copy(input.profile)
+  local name=context.profileName or(E.data and E.data:GetCurrentProfile())
+  for _,owner in ipairs(inputAdapterOrder)do inputAdapters[owner].normalize(detached.profile,{profileName=name,version=context.version})end
+  input=detached
+ end
+ return self.stage(input,context)
+end
 -- In-place owner commit, retaining existing live subtree identities. Input
 -- tables are detached; aliases/cycles in the staged graph remain aliases.
 function M:Replace(target,source,seen)
