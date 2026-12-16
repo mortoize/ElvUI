@@ -1,6 +1,6 @@
 # ElvUI7 candidate compatibility
 
-Core feature candidate: **2026.12.16-Mortoize-RC3**, build **2026.12.16-Mortoize-ElvUI7-RC3**.
+Core feature candidate: **2026.12.16-Mortoize-RC4**, build **2026.12.16-Mortoize-ElvUI7-RC4**.
 It targets original WotLK 3.3.5a (12340 / Interface 30300), Lua 5.1 and LuaJIT.
 
 When using ElvUI, install all three directories from the same Mortoize ElvUI
@@ -15,7 +15,7 @@ Pinned source family:
 - [Enhanced 1.06, BigTerrick 973e3cd1](https://github.com/BigTerrick/ElvUI_Enhanced/commit/973e3cd1c3f84494aa4feb3265db6369bff98fb7)
 
 The three core roots must have the same build. The reviewed companion RC1
-packages remain compatible; their release labels need not match this RC3.
+packages remain compatible; their release labels need not match this core candidate.
 Compatibility depends on API/schema capabilities. Legacy profile providers may
 register a pure `RegisterLegacyInputAdapter(owner, version, normalize)` callback
 when `ProfileMigration.legacyInputAdapters == 1`. It receives a detached legacy
@@ -45,3 +45,13 @@ addon package and its pre-upgrade WTF backup while the game is closed.
 
 Offline source/installer verification and ingame acceptance are separate.
 This is a feature-branch test candidate, not an accepted stable release.
+
+RC4 fixes the native FrameXML load failures recorded for the ten Mortoize Lua
+scripts in RC3. The two loader XML files now use WotLK backslash separators.
+The installer gate rejects forward slashes in TOC/Script/Include references
+before normalizing paths, and checks their ordered dependency graph. A cold
+namespace regression loads all ten actual provider scripts in that order and
+registers the actual nameplate/chat-bubble consumers on both Lua engines.
+No pre-created Mortoize table masks a missing provider. API/schema versions are
+unchanged; reviewed DTBars2 RC2, MerfinUI RC2, MerfinPlus RC1 and other companion
+RC1 packages remain compatible. Install all three core directories from RC4.

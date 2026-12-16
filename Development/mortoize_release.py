@@ -4,14 +4,13 @@ from pathlib import Path
 import hashlib
 import json
 import os
-import posixpath
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
-import xml.etree.ElementTree as ET
+from loader_contract import loader_order
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,25 +55,13 @@ def validate(files, config):
                 ok, error = parse(raw.removeprefix(b'\xef\xbb\xbf'), name.encode())
                 assert ok, (name, error)
             parsed += 1
-    pending = [root + '/' + root + '.toc' for root in config['roots']]
-    seen = set()
-    while pending:
-        name = pending.pop()
-        if name in seen: continue
-        seen.add(name)
-        raw = files[name]
-        if name.endswith('.toc'):
-            text = raw.decode('utf-8-sig')
-            assert re.search(r'^##\s*Interface:\s*30300\s*$', text, re.M), name
-            assert re.search(r'^##\s*X-Mortoize-Release:\s*' + re.escape(config['version']) + r'\s*$', text, re.M), name
-            refs = [x.strip() for x in text.splitlines() if x.strip() and not x.lstrip().startswith('#')]
-        else:
-            refs = [x.get('file') for x in ET.fromstring(raw).iter() if x.tag.rsplit('}',1)[-1] in ['Script', 'Include'] and x.get('file')]
-        for ref in refs:
-            dest = posixpath.normpath(posixpath.dirname(name) + '/' + ref.replace('\\', '/'))
-            assert dest.casefold() in spelling, (name, dest)
-            actual = spelling[dest.casefold()]
-            if actual.endswith(('.xml', '.toc')): pending.append(actual)
+    order = loader_order(files, config['roots'])
+    seen = {name for name in order if name.endswith(('.xml', '.toc'))}
+    for root in config['roots']:
+        name = root + '/' + root + '.toc'
+        text = files[name].decode('utf-8-sig')
+        assert re.search(r'^##\s*Interface:\s*30300\s*$', text, re.M), name
+        assert re.search(r'^##\s*X-Mortoize-Release:\s*' + re.escape(config['version']) + r'\s*$', text, re.M), name
     return dict(lua51_files_parsed=parsed, luajit21_files_parsed=parsed, toc_xml_load_files_checked=len(seen))
 
 
