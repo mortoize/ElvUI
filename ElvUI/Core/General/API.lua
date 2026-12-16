@@ -406,14 +406,30 @@ end
 
 do
 	function E:GetSpellInfo(spellID)
-		local info = {}
-		info.name, _, info.iconID, info.castTime, info.minRange, info.maxRange, info.spellID, info.originalIconID = spellID
-			and GetSpellInfo(spellID)
-		if not info then
-			return
+		if spellID == nil or spellID == false then return end
+		local api = _G.C_Spell and _G.C_Spell.GetSpellInfo
+		if type(api) == "function" then
+			local ok, info = pcall(api, spellID)
+			if ok and info == nil then return end -- unknown spell is a valid result
+			if ok and type(info) == "table" and type(info.name) == "string"
+				and type(info.castTime) == "number" and info.castTime >= 0 and info.castTime < math.huge
+				and type(info.minRange) == "number" and info.minRange >= 0 and info.minRange < math.huge
+				and type(info.maxRange) == "number" and info.maxRange >= info.minRange and info.maxRange < math.huge
+				and type(info.spellID) == "number" and info.spellID > 0 then
+				return {name=info.name,iconID=info.iconID,castTime=info.castTime,minRange=info.minRange,
+					maxRange=info.maxRange,spellID=info.spellID,originalIconID=info.originalIconID}
+			end
 		end
-
-		return info
+		-- Original 3.3.5a: cost/funnel/power precede cast time and ranges.
+		local name, rank, icon, cost, funnel, power, castTime, minRange, maxRange, id = GetSpellInfo(spellID)
+		if not name then return end
+		id = tonumber(id) or tonumber(spellID)
+		if not id and type(_G.GetSpellLink) == "function" then
+			local ok, link = pcall(_G.GetSpellLink, spellID)
+			if ok and type(link) == "string" then id = tonumber(link:match("spell:(%d+)")) end
+		end
+		return {name=name,rank=rank,iconID=icon,cost=cost,isFunnel=funnel,powerType=power,
+			castTime=castTime,minRange=minRange,maxRange=maxRange,spellID=id,originalIconID=icon}
 	end
 end
 

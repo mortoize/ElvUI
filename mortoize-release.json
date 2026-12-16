@@ -751,7 +751,7 @@
     "ElvUI_Options": "7.01"
   },
   "frozen_files": {},
-  "expected_tests": 15,
+  "expected_tests": 16,
   "base_branch": "master",
   "repository_layout": "addon_roots",
   "test_directory": "Development"

@@ -1,6 +1,28 @@
 import re,unittest
 from test_profile_migration import Lua51,LuaJIT,ROOT
 class RetainedGuards(unittest.TestCase):
+ def test_original_spell_tuple_optional_native_and_aurabar_color_conversion(self):
+  source=(ROOT/'ElvUI/Core/General/API.lua').read_text('utf-8-sig')
+  source=source[source.index('do\n\tfunction E:GetSpellInfo('):source.index('\nend',source.index('do\n\tfunction E:GetSpellInfo('))+4]
+  from test_profile_migration import runtime
+  for rt in [Lua51,LuaJIT]:
+   v=runtime(rt);v.execute('''
+    LegacyCalls=0
+    function GetSpellInfo(id)LegacyCalls=LegacyCalls+1;if id=='missing'then return end;return 'Frostbolt','Rank 1','ICON',50,false,0,2500,0,30 end
+    function GetSpellLink()return '|Hspell:116|h[Frostbolt]|h'end
+   ''');v.execute('local E=_G.E;local GetSpellInfo=GetSpellInfo;local type,tonumber=type,tonumber\n'+source)
+   v.execute('''
+    local info=E:GetSpellInfo(116);assert(info.castTime==2500 and info.minRange==0 and info.maxRange==30 and info.spellID==116)
+    assert(E:GetSpellInfo('Frostbolt').spellID==116 and E:GetSpellInfo('missing')==nil and E:GetSpellInfo(nil)==nil)
+    local input=Input();input.global.unitframe.AuraBarColors.Frostbolt={r=.1,g=.2,b=.3}
+    local result=M:Stage(input,Context());assert(result.global.unitframe.AuraBarColors[116].color.g==.2 and result.global.unitframe.AuraBarColors.Frostbolt==nil)
+    local function fallback(fn)C_Spell={GetSpellInfo=fn};local before=LegacyCalls;assert(E:GetSpellInfo(116).castTime==2500 and LegacyCalls==before+1)end
+    fallback(function()error('broken')end);fallback(function()return {name='wrong',castTime=0/0}end)
+    C_Spell={GetSpellInfo=function()return nil end};local before=LegacyCalls;assert(E:GetSpellInfo(116)==nil and LegacyCalls==before)
+    C_Spell.GetSpellInfo=function()return{name='Native',iconID='NATIVE',castTime=2000,minRange=0,maxRange=40,spellID=116}end
+    local n=E:GetSpellInfo(116);assert(n.name=='Native'and n.castTime==2000 and n.maxRange==40 and LegacyCalls==before)
+    C_Spell={};assert(E:GetSpellInfo(116).castTime==2500)
+   ''')
  def test_actual_option_conditions_preserve_class_and_timestamp_boundaries(self):
   action=(ROOT/'ElvUI_Options/Core/ActionBars.lua').read_text('utf-8-sig')
   expression=re.search(r'AB:PositionAndSizeTotemBar\(\)\s*end, function\(\)\s*return (.*?)\s*end\)',action,re.S)[1]

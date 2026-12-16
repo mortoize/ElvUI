@@ -1,0 +1,1848 @@
+{
+  "schema": 1,
+  "source_commit": "5631ceb3707d154c486d238624d6d5ddc5c47d54",
+  "upstream_commit": "4f7e28a5a26c5f462e64d339c493cc5fa8229e87",
+  "policy": "Retained adoption diagnostics are bound to exact source line + code + message + multiplicity. New diagnostics and all syntax errors fail. Removed diagnostics are allowed. This baseline does not claim zero lint debt.",
+  "diagnostics": [
+    {
+      "key": [
+        "ElvUI/Core/Developer/Frame.lua",
+        "211",
+        "unused variable tinspect",
+        "1460e86897d76dca32039792c0ca7c089d35a0526e95e880f2912bc9770c58b8"
+      ],
+      "line": 55,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Filters/UnitFrame.lua",
+        "211",
+        "unused variable Aura",
+        "d32dc080fbd9b33ea53c4743d0b035af644e66141f3d3d10bf120d08b214cd16"
+      ],
+      "line": 6,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/API.lua",
+        "211",
+        "unused variable GetExpansionLevel",
+        "d064519efb0937964a0be0c41f10a0be11c8eac8ee82e9973e9962195c50f4ba"
+      ],
+      "line": 23,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/API.lua",
+        "211",
+        "unused variable GetItemInfo",
+        "e90d4749e7f813363caf0dc81ccbf62201b0c49a316ed20d6ca7fe0c0c2c7c4f"
+      ],
+      "line": 29,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/API.lua",
+        "211",
+        "unused variable GetLootSlotLink",
+        "3728a17afeca937570bfa8ce2cf3de4f2cd21d02ba09377226a5ef3188a8f6c3"
+      ],
+      "line": 30,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/API.lua",
+        "211",
+        "unused variable GetNumPartyMembers",
+        "ecbf6d3f561b49c79d29fe5779b18a2b115ff375c2802e00b353637ff0c075a5"
+      ],
+      "line": 31,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/API.lua",
+        "211",
+        "unused variable GetNumQuestLeaderBoards",
+        "ac8d9773660be41eb83618d0810fc844c26733f7b504c3ca66941a4dd1805dc9"
+      ],
+      "line": 32,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/API.lua",
+        "211",
+        "unused variable GetNumQuestLogEntries",
+        "74b6518db47e1eecbfad5a71acc22c50bfa1e6b2eebce7b4db594b3c66b12844"
+      ],
+      "line": 33,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/API.lua",
+        "211",
+        "unused variable GetQuestLogLeaderBoard",
+        "2757f884ce8f681803b1ddadda3c3f067a6aa900954a807a1d3a9520bce266eb"
+      ],
+      "line": 35,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/API.lua",
+        "211",
+        "unused variable GetQuestLogTitle",
+        "5c02fa6b441ef4eea76edcf0d24f3eea652e26f4a83a48be4b8618c9265359e3"
+      ],
+      "line": 36,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/API.lua",
+        "211",
+        "unused variable MAX_PLAYER_LEVEL_TABLE",
+        "7b315e6b794458fbbdf9eb8a7b3fa6f49a2ec9eb12027c49c539749efbd6161c"
+      ],
+      "line": 68,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/API.lua",
+        "532",
+        "right side of assignment has less values than left side expects",
+        "d2ae2512f4cd11b0ab7011a024c56c2bde0c06abd6e58f58c67cf72579897956"
+      ],
+      "line": 410,
+      "reason": "Inherited faulty scalar helper; fixed by the native spell tuple/aurabar regression, so this diagnostic is expected to disappear."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/API.lua",
+        "111",
+        "setting non-standard global variable _",
+        "d2ae2512f4cd11b0ab7011a024c56c2bde0c06abd6e58f58c67cf72579897956"
+      ],
+      "line": 410,
+      "reason": "Inherited faulty scalar helper; fixed by the native spell tuple/aurabar regression, so this diagnostic is expected to disappear."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Config.lua",
+        "431",
+        "shadowing upvalue L on reviewed line",
+        "da5f8ffc7570e8fb07c03e1a9f852a837dbd5e4422b4466c276b82466d005f14"
+      ],
+      "line": 1251,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Core.lua",
+        "211",
+        "unused variable GetSpellInfo",
+        "4d611f5cce58856e60335b674495e235d0d29cc9b0015427051875fd61b050ba"
+      ],
+      "line": 18,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Core.lua",
+        "211",
+        "unused variable Blizzard",
+        "2e967bceb364f3497fac388e11b2f19ec8dca92053b7f02bcd3409acbd05bfa1"
+      ],
+      "line": 45,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Core.lua",
+        "431",
+        "shadowing upvalue E on reviewed line",
+        "7285919bb33b92e49043a6733531cda0166a449ddb2ef0e884b755dd285db909"
+      ],
+      "line": 1077,
+      "reason": "Deliberate detached legacy/default facade scope; the native owner and transaction regressions guard the intended binding."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Core.lua",
+        "431",
+        "shadowing upvalue E on reviewed line",
+        "7285919bb33b92e49043a6733531cda0166a449ddb2ef0e884b755dd285db909"
+      ],
+      "line": 1436,
+      "reason": "Deliberate detached legacy/default facade scope; the native owner and transaction regressions guard the intended binding."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Core.lua",
+        "111",
+        "setting non-standard global variable _",
+        "6e3c67b0ac47a2ab4548b147d58b30421526052a0d3124cc8acb3474280eabcb"
+      ],
+      "line": 2073,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Distributor.lua",
+        "211",
+        "unused variable strfind",
+        "d0979df608378d40da7c9c58371a6a266d29594a12bc3aad490a45fffa779c10"
+      ],
+      "line": 11,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Fonts.lua",
+        "211",
+        "unused variable yourmom",
+        "61558c88f8ccc06cd09cc3def6ec932fd7118e3c48f08507e8db008ea914c7c2"
+      ],
+      "line": 140,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Fonts.lua",
+        "211",
+        "unused variable titanic",
+        "0bed6e822175df912b1f4e9a344b60134c1a3330e6b1f45439163041712e10ba"
+      ],
+      "line": 141,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Fonts.lua",
+        "211",
+        "unused variable monstrous",
+        "d31311da8e4c3622c14a1d95d5e8a192db8ba99c87d447459bf2004b80f1d63f"
+      ],
+      "line": 142,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Fonts.lua",
+        "211",
+        "unused variable colossal",
+        "e6224a8dbda3da1590f58338ec288068fb0925f1a83e2990c9786be5869711db"
+      ],
+      "line": 143,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Fonts.lua",
+        "211",
+        "unused variable gigantic",
+        "fc31216bc419faf57c6e33487619a4b52bc4877de7eee1cef915649cc87fef1a"
+      ],
+      "line": 145,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Install.lua",
+        "211",
+        "unused variable NP",
+        "d90c5f1c971a16cc72c3bff2fa00cbbac65f88ec7ff65aae17f033aba3e0aa29"
+      ],
+      "line": 2,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Install.lua",
+        "211",
+        "unused variable DT",
+        "0ffadf248601c0772720a71ff716dcb199b85846ad5040cbe911b71ea449ea01"
+      ],
+      "line": 4,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/ItemLevel.lua",
+        "581",
+        "'not (x == y)' can be replaced by 'x ~= y' (if neither side is a table or NaN)",
+        "171a1100f95d51f2537faa98f1111594afcd36396e885b0f5828ed2cf3651fa9"
+      ],
+      "line": 57,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Movers.lua",
+        "542",
+        "empty if branch",
+        "e4b1e90acef90ef9eed28f07b2fa23c1868146ff636c17029d4895b984ab424c"
+      ],
+      "line": 248,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/PluginInstaller.lua",
+        "211",
+        "unused variable titleColor",
+        "9faa3b8f7ee07262bd486b79a9ae8c0698a4e3ac04e4bcf1867618527f3286ba"
+      ],
+      "line": 77,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/PluginInstaller.lua",
+        "211",
+        "unused variable titleSelectedColor",
+        "12e5f2088c8f923958502d91454487c96e3870e689acb5d156fab0bdbfbf8035"
+      ],
+      "line": 78,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/StatusReport.lua",
+        "211",
+        "unused variable select",
+        "0c0bc88d797909cf569c6dbdad7ca34eb2df34095804bc2dd5033634d6dae497"
+      ],
+      "line": 5,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Tags.lua",
+        "211",
+        "unused variable wipe",
+        "43a6c5f9308302d5859d263afbdb1c1e4f763d9c693dc887a5270846c762b55e"
+      ],
+      "line": 13,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Tags.lua",
+        "423",
+        "shadowing definition of loop variable textFormat on reviewed line",
+        "1cfcb74ad26e1f960a232649fd39e6473ff20034d4e384df2ddf6ca95ccc17db"
+      ],
+      "line": 314,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Tags.lua",
+        "113",
+        "accessing undefined variable Abbrev",
+        "95038389133e66e520678d74284809be549d2e316e17517b1344f4e71fb5ef4f"
+      ],
+      "line": 353,
+      "reason": "Native oUF tag sandbox supplies these helpers; no global function replacement."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Tags.lua",
+        "113",
+        "accessing undefined variable Abbrev",
+        "e8846c071e8cde79bdc38cf39fb063b91fad7af1a1f5ed9f6cca00d06103d443"
+      ],
+      "line": 398,
+      "reason": "Native oUF tag sandbox supplies these helpers; no global function replacement."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Tags.lua",
+        "113",
+        "accessing undefined variable Abbrev",
+        "e8846c071e8cde79bdc38cf39fb063b91fad7af1a1f5ed9f6cca00d06103d443"
+      ],
+      "line": 439,
+      "reason": "Native oUF tag sandbox supplies these helpers; no global function replacement."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Tags.lua",
+        "113",
+        "accessing undefined variable GetClassPower",
+        "46a3bf343195d1cddf8e514f674f322ce3c7adac6e7166d9640f1cbae84a2e1b"
+      ],
+      "line": 621,
+      "reason": "Native oUF tag sandbox supplies these helpers; no global function replacement."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Tags.lua",
+        "113",
+        "accessing undefined variable Abbrev",
+        "95038389133e66e520678d74284809be549d2e316e17517b1344f4e71fb5ef4f"
+      ],
+      "line": 818,
+      "reason": "Native oUF tag sandbox supplies these helpers; no global function replacement."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Tags.lua",
+        "113",
+        "accessing undefined variable NameHealthColor",
+        "a56b111d124b0019f745553950f192c0692d05823d65ee8c3f7683e2e831ed88"
+      ],
+      "line": 901,
+      "reason": "Native oUF tag sandbox supplies these helpers; no global function replacement."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Tags.lua",
+        "113",
+        "accessing undefined variable NameHealthColor",
+        "85bc614da1c9d6d967007fa21441f1749a5546acd55a3ed5b7b9890d2bee842b"
+      ],
+      "line": 902,
+      "reason": "Native oUF tag sandbox supplies these helpers; no global function replacement."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Tags.lua",
+        "113",
+        "accessing undefined variable GetTitleNPC",
+        "b91b99633fff6be92b906494d6c1f72031ad5b0eb1508c820049a37710a69cf3"
+      ],
+      "line": 1061,
+      "reason": "Native oUF tag sandbox supplies these helpers; no global function replacement."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Tags.lua",
+        "113",
+        "accessing undefined variable GetTitleNPC",
+        "62a7b12fd51b28a98766f2a0e415883a41263af5a79954011ae740cbac341a41"
+      ],
+      "line": 1065,
+      "reason": "Native oUF tag sandbox supplies these helpers; no global function replacement."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Tags.lua",
+        "113",
+        "accessing undefined variable _COLORS",
+        "c4a85ad0164901e3f7d1cff7490b25626a4ac0364bb9136be41e7b649df8fe44"
+      ],
+      "line": 1254,
+      "reason": "Native oUF tag sandbox supplies these helpers; no global function replacement."
+    },
+    {
+      "key": [
+        "ElvUI/Core/General/Toolkit.lua",
+        "213",
+        "unused loop variable k",
+        "ac3c2f80a9c54dc5a3ad4e5f0e4801a65b92e0432ab35f3d5504478d4c21254a"
+      ],
+      "line": 152,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Init.lua",
+        "211",
+        "unused variable tinsert",
+        "a9367b5068a740e808e5bae2f508f4e08bd50044491b5a8257b420a0af3e351f"
+      ],
+      "line": 8,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Init.lua",
+        "211",
+        "unused variable IsAddOnLoaded",
+        "c12bd10edacc7c058166a0a419a13113d8e9a6c4561c2248b8a7c5a8427232f4"
+      ],
+      "line": 23,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Auras/Auras.lua",
+        "211",
+        "unused variable unpack",
+        "e3be276b401613bcf7bd4100a69ee2ecc8ebf0e2390a4c27eac1ed2dedd2f442"
+      ],
+      "line": 7,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Auras/Auras.lua",
+        "211",
+        "unused variable caster",
+        "ac655b53ea80c22c8e3ca1761a9d0e23a2d8a4b3149255e0beda9090d2d9f8a7"
+      ],
+      "line": 295,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Auras/Auras.lua",
+        "211",
+        "unused variable maxWraps",
+        "a5871ef748ff4ecdf12f50d42da2ee1c261d39ad5da0e81876919b02928a7b4f"
+      ],
+      "line": 539,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Bags/BagBar.lua",
+        "211",
+        "unused variable unpack",
+        "e3be276b401613bcf7bd4100a69ee2ecc8ebf0e2390a4c27eac1ed2dedd2f442"
+      ],
+      "line": 9,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Bags/Bags.lua",
+        "411",
+        "variable CONTAINER_OFFSET_X was previously defined on reviewed line",
+        "25dc81fcb19830f6447f6900aef8774d6ddf2acb5562f8eacaa5cfed6b1e9f14"
+      ],
+      "line": 71,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Bags/Bags.lua",
+        "411",
+        "variable CONTAINER_OFFSET_Y was previously defined on reviewed line",
+        "25dc81fcb19830f6447f6900aef8774d6ddf2acb5562f8eacaa5cfed6b1e9f14"
+      ],
+      "line": 71,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Bags/Bags.lua",
+        "111",
+        "setting non-standard global variable _",
+        "4b3727182ec09601543b231df1c6ac6136cc495d00641c19f5f9582074aabbb8"
+      ],
+      "line": 116,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Bags/Bags.lua",
+        "111",
+        "setting non-standard global variable _",
+        "a268d0d30bba1335f2c61acd4afa83da11a4cd3319ad2a32478d302540385ac6"
+      ],
+      "line": 120,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Bags/Bags.lua",
+        "111",
+        "setting non-standard global variable _",
+        "a268d0d30bba1335f2c61acd4afa83da11a4cd3319ad2a32478d302540385ac6"
+      ],
+      "line": 120,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Bags/Bags.lua",
+        "111",
+        "setting non-standard global variable _",
+        "a268d0d30bba1335f2c61acd4afa83da11a4cd3319ad2a32478d302540385ac6"
+      ],
+      "line": 120,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Bags/Bags.lua",
+        "111",
+        "setting non-standard global variable _",
+        "a268d0d30bba1335f2c61acd4afa83da11a4cd3319ad2a32478d302540385ac6"
+      ],
+      "line": 120,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Bags/Bags.lua",
+        "111",
+        "setting non-standard global variable _",
+        "a268d0d30bba1335f2c61acd4afa83da11a4cd3319ad2a32478d302540385ac6"
+      ],
+      "line": 120,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Bags/Bags.lua",
+        "111",
+        "setting non-standard global variable _",
+        "a268d0d30bba1335f2c61acd4afa83da11a4cd3319ad2a32478d302540385ac6"
+      ],
+      "line": 120,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Bags/Bags.lua",
+        "211",
+        "unused variable newBag",
+        "cc6cf0754a2e4c1ffdb67594566440dce653421362e68d7280672310dd73964d"
+      ],
+      "line": 855,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Bags/Sort.lua",
+        "581",
+        "'not (x == y)' can be replaced by 'x ~= y' (if neither side is a table or NaN)",
+        "6e162771a07867598848c176a7c7d105f68da843307ef8eaf57e53673ffb9e23"
+      ],
+      "line": 589,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Blizzard/AlertFrame.lua",
+        "211",
+        "unused variable BASE_YOFFSET",
+        "8bf9664bc556db01ad33dfecad99e38a69c63ab216a26e173f0c04071cbc530e"
+      ],
+      "line": 8,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused variable GetNumGroupMembers",
+        "58ad483013d9b9437c9ca1721a1e9bcfec2ed26311aec36d0bbd6c3ce6a5d016"
+      ],
+      "line": 41,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused variable ElvGreen",
+        "1c6a88471cdbe105d8816df59146c9514017767a8e172a62854023a8e6763dac"
+      ],
+      "line": 145,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused variable ElvOrange",
+        "e86e584a2d32cc2d4a6e54c1cb1eee7242972946c247adf2eeb1ac92cd68600f"
+      ],
+      "line": 146,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused variable ElvPurple",
+        "3095167be88e0fe00b3384c9f6e46832ca68ab3268023671b6ca7d909e26211d"
+      ],
+      "line": 147,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused variable ElvRed",
+        "53c39d8753cd8f265c6aa3769aa461246c85deb17cffc0a43f264a3e65197a67"
+      ],
+      "line": 149,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused variable ElvYellow",
+        "2c7feb17881b2e484d0570ec9d0b55a0442ed1e395c211257fd22f2bb8b744bb"
+      ],
+      "line": 150,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused variable Bathrobe",
+        "522f6cf75d46b7db5ae5b71e08be99db1737bbc0466f933a5524d4235d050be7"
+      ],
+      "line": 153,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused variable Gem",
+        "a8e542270bd63eaa3a4eed24b26ccd030094810c26228ab81e79ba62db9ae2c3"
+      ],
+      "line": 156,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused variable Beer",
+        "b84d3adb7a58a23431f04ccfabb390edd9bd70aed4022d7fe25422215950bfba"
+      ],
+      "line": 157,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused variable TyroneBiggums",
+        "bf6bfb37e1ad24e708cf5565feb3e896f3e171617a55190a545329f9412cd5f9"
+      ],
+      "line": 159,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused variable SuperBear",
+        "f145f2c5946630b720ff3ad71ac3de03de0f1925229b10a403b3a77f77f39602"
+      ],
+      "line": 160,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused function itsSimpy",
+        "609b3c01d2aa3398bd0924e512687d3bbd99e006343be7f8a20855c4246cb69e"
+      ],
+      "line": 322,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused function itsMel",
+        "ee276e735fa57331bc0e75ab6446156bfac0ce2fc3238bf30692b26b19de5d69"
+      ],
+      "line": 328,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused function itsMis",
+        "4bfbb42452b537806a2cafa2505d801167ff3e91122c035d565826e6f4e16eb8"
+      ],
+      "line": 331,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused function itsThradex",
+        "ed8af2b2ef97777c564fe577241d9c01d8adbb65ee7bb8b9487c92d58f601930"
+      ],
+      "line": 334,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused function itsPooc",
+        "89b16bede320a7079d4741050fb21245fa813650288306096d970fec39014b34"
+      ],
+      "line": 337,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "211",
+        "unused variable extra",
+        "c79b54c44b505dcac4d25ba0dce0b40235dd691ae50f9803e21b7b4ea73ff608"
+      ],
+      "line": 959,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "113",
+        "accessing undefined variable _",
+        "4a64cd0c65050354d395bfa997a032c03d19f739be4ddf0b328c5b8271ce96b9"
+      ],
+      "line": 2411,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "113",
+        "accessing undefined variable _",
+        "4a64cd0c65050354d395bfa997a032c03d19f739be4ddf0b328c5b8271ce96b9"
+      ],
+      "line": 2412,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Chat/Chat.lua",
+        "581",
+        "'not (x == y)' can be replaced by 'x ~= y' (if neither side is a table or NaN)",
+        "1b6501e190f9658eef20833a9c232f6c72cf63ea4e8f9e096e2f161ddd4aa4b4"
+      ],
+      "line": 3618,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataBars/Threat.lua",
+        "211",
+        "unused variable IsInGroup",
+        "024c3bf69c150057e40fda5419acc693f9de28267ed7c1c86e95b6b8f8b5036e"
+      ],
+      "line": 9,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataBars/Threat.lua",
+        "211",
+        "unused variable IsInRaid",
+        "024c3bf69c150057e40fda5419acc693f9de28267ed7c1c86e95b6b8f8b5036e"
+      ],
+      "line": 9,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataBars/Threat.lua",
+        "211",
+        "unused variable GetNumGroupMembers",
+        "58ad483013d9b9437c9ca1721a1e9bcfec2ed26311aec36d0bbd6c3ce6a5d016"
+      ],
+      "line": 12,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/Bags.lua",
+        "211",
+        "unused variable B",
+        "29d7134806bd2641baa93d836ee9e4feac958804b291c11fffbc848d5870efa4"
+      ],
+      "line": 3,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/CallToArms.lua",
+        "211",
+        "unused variable NUM_LFD_RANDOM_REWARD_FRAMES",
+        "dadcac02226286061e6208447641c750412f72514bc44d62684d11a5b5a907ba"
+      ],
+      "line": 11,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/CallToArms.lua",
+        "211",
+        "unused variable addTooltipSeparator",
+        "2a7e52707f90bc738e5d6df0f51a3790a6ab5d7a3e3025362ae866953c60dbc3"
+      ],
+      "line": 86,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/CallToArms.lua",
+        "311",
+        "value assigned to variable addTooltipHeader is unused",
+        "690ad8ffbaddb96686f8352973d6cbf95a4b994940f2a5d96caf9c55f0eed370"
+      ],
+      "line": 123,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/CustomCurrency.lua",
+        "211",
+        "unused variable GetCurrencyListSize",
+        "8010553ec99b24897784ff304ae1a6b297de8e06a43faf58003a9e8a8c13d2cb"
+      ],
+      "line": 7,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/CustomCurrency.lua",
+        "211",
+        "unused variable GetCurrencyListInfo",
+        "a1b54dc4b2f28c9d490187a57d5f0cff5bbf221afe101434e1977a8814b9970e"
+      ],
+      "line": 8,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/DPS.lua",
+        "211",
+        "unused variable max",
+        "3d4b7f8bde94b63980f0f8dbd67ba90480d1b235bcb362de0177f8f1da9c2bcc"
+      ],
+      "line": 4,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/DPS.lua",
+        "211",
+        "unused variable overKill",
+        "538c1a9a6cf7140ffa247ce4595f8697db051bb3b154cc4a08d923400ca6c4d5"
+      ],
+      "line": 50,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/DataTexts.lua",
+        "581",
+        "'not (x == y)' can be replaced by 'x ~= y' (if neither side is a table or NaN)",
+        "31b080206362ba53cd09f766c1c8e92d406d8408de5a5b3598a82670059024a2"
+      ],
+      "line": 758,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/DataTexts.lua",
+        "111",
+        "setting non-standard global variable _",
+        "a09cc1dea053a0e56e5dbd7a05657a0ee700574eb159ab6beadaa2cfb73926af"
+      ],
+      "line": 935,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/DataTexts.lua",
+        "111",
+        "setting non-standard global variable _",
+        "a09cc1dea053a0e56e5dbd7a05657a0ee700574eb159ab6beadaa2cfb73926af"
+      ],
+      "line": 935,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/DataTexts.lua",
+        "111",
+        "setting non-standard global variable _",
+        "a09cc1dea053a0e56e5dbd7a05657a0ee700574eb159ab6beadaa2cfb73926af"
+      ],
+      "line": 935,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/DataTexts.lua",
+        "111",
+        "setting non-standard global variable _",
+        "a09cc1dea053a0e56e5dbd7a05657a0ee700574eb159ab6beadaa2cfb73926af"
+      ],
+      "line": 935,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/DataTexts.lua",
+        "111",
+        "setting non-standard global variable _",
+        "a09cc1dea053a0e56e5dbd7a05657a0ee700574eb159ab6beadaa2cfb73926af"
+      ],
+      "line": 935,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/DataTexts.lua",
+        "111",
+        "setting non-standard global variable _",
+        "a09cc1dea053a0e56e5dbd7a05657a0ee700574eb159ab6beadaa2cfb73926af"
+      ],
+      "line": 935,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/DataTexts.lua",
+        "111",
+        "setting non-standard global variable _",
+        "a09cc1dea053a0e56e5dbd7a05657a0ee700574eb159ab6beadaa2cfb73926af"
+      ],
+      "line": 935,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/DataTexts.lua",
+        "111",
+        "setting non-standard global variable _",
+        "3fae8f5bdaca5f6fadc0b8a5b4e888ef40cb54b2f9646cdaf8e792ee53084e85"
+      ],
+      "line": 952,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/Difficulty.lua",
+        "211",
+        "unused variable format",
+        "1d8bcae162ab43253071bfcf9395fa87b0f9aba7f12599ffbfad59fc21520108"
+      ],
+      "line": 5,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/DualSpec.lua",
+        "211",
+        "unused variable HideUIPanel",
+        "45e7d4416cf3f16e10e7e739fb07d0ed9843e2cbb8e75aa6c3933ffaa6f6f3e9"
+      ],
+      "line": 6,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/DualSpec.lua",
+        "211",
+        "unused variable ShowUIPanel",
+        "3c769168bc61fefac74663e6be639ec00a0e1205d9958eecd95b467bceb14bdc"
+      ],
+      "line": 8,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/Friends.lua",
+        "431",
+        "shadowing upvalue info on reviewed line",
+        "46fd73cefb11a4875ea81ff709148b97d448d0c5b8d1e20d8eb903bc597bc0b2"
+      ],
+      "line": 151,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/Friends.lua",
+        "431",
+        "shadowing upvalue info on reviewed line",
+        "46fd73cefb11a4875ea81ff709148b97d448d0c5b8d1e20d8eb903bc597bc0b2"
+      ],
+      "line": 256,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/Haste.lua",
+        "211",
+        "unused variable _G",
+        "df409484358667d0064924f2a7378c4740e9b7ec92764de3f2f2838fc0277954"
+      ],
+      "line": 4,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/ItemLevel.lua",
+        "211",
+        "unused variable GetItemLevelColor",
+        "078282e8110783822c7c43f5c8f4c47d432ae2770fd731a40b47ca6ebe6907b5"
+      ],
+      "line": 11,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/Quests.lua",
+        "211",
+        "unused variable _",
+        "7235006956bca54c90c3edbb424f6f12a75e2c53802168714d38d5ba37c60a20"
+      ],
+      "line": 29,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/Resilience.lua",
+        "211",
+        "unused variable COMBAT_RATING_RESILIENCE_CRIT_TAKEN",
+        "0fb3e7445beb72ff8f2c9b65121fa2bd9bbec4313eb4a06598f39fe38c972de2"
+      ],
+      "line": 14,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/Resilience.lua",
+        "311",
+        "value assigned to variable lowestRating is unused",
+        "e0996abe06935eaf9218148109fb3ab387bcc3de58a2928e74a015cfbf2e5a9f"
+      ],
+      "line": 30,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/SpecSwitch.lua",
+        "211",
+        "unused variable gsub",
+        "0aeed0ead5a9104d2402daab58aa3ad48c58ad89bdfa6278ae2592acf17e2464"
+      ],
+      "line": 5,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/SpecSwitch.lua",
+        "211",
+        "unused variable displayGreen",
+        "a9fddae417b23376a6da4bf678a543db1061416a881218fd076eb687df5248ec"
+      ],
+      "line": 23,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/SpecSwitch.lua",
+        "431",
+        "shadowing upvalue activeSpec on reviewed line",
+        "a12f44f6a6a95ae03969f85db7ef7fccc2dc1b1efb2ea6683f6c8cff74f89982"
+      ],
+      "line": 45,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/SpecSwitch.lua",
+        "431",
+        "shadowing upvalue activeSpec on reviewed line",
+        "22f5a3365e9e0a027e58ca0b165375408044d760611fb50fb97d47b71b1874f4"
+      ],
+      "line": 62,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/System.lua",
+        "211",
+        "unused variable floor",
+        "71353704bd1d2296798a7dd77046af77d6ba685fdcb662db1460e4bc3ed548c1"
+      ],
+      "line": 6,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/System.lua",
+        "211",
+        "unused variable GetFramerate",
+        "5ab0aae819a11b7caf3d0706bb837a115810fa86df6db66a191c0e08b5bce914"
+      ],
+      "line": 12,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/System.lua",
+        "211",
+        "unused function BuildAddonList",
+        "c1873c4e87ed93e5a08dcfb0dfd66911cb39d33ec1017d96c866b58ac572d664"
+      ],
+      "line": 67,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/System.lua",
+        "211",
+        "unused variable reason",
+        "6d5704590fe5f9ed415503c8221106372e3bf8ed7f25cd926c21b4070f5892f6"
+      ],
+      "line": 76,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/Time.lua",
+        "211",
+        "unused variable LC",
+        "1c155c50366bbd6b2758c2dce7d1fc4aa01edca7205a616894df738a070b4c30"
+      ],
+      "line": 3,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/DataTexts/Time.lua",
+        "311",
+        "value assigned to variable addedHeader is unused",
+        "795635352deac4da38fa8a56f42ce27bacd35a769a47e86ba7ab5fa8662a3c7c"
+      ],
+      "line": 146,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Maps/Minimap.lua",
+        "211",
+        "unused variable mod",
+        "5d67cdb9ae46c8e013e92520bc951488784a6f2b2edfab89896ad8cdcd3b730b"
+      ],
+      "line": 7,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Maps/Minimap.lua",
+        "211",
+        "unused variable floor",
+        "5d67cdb9ae46c8e013e92520bc951488784a6f2b2edfab89896ad8cdcd3b730b"
+      ],
+      "line": 7,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Maps/Minimap.lua",
+        "211",
+        "unused variable unpack",
+        "e3be276b401613bcf7bd4100a69ee2ecc8ebf0e2390a4c27eac1ed2dedd2f442"
+      ],
+      "line": 11,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Maps/Minimap.lua",
+        "211",
+        "unused variable GetTime",
+        "a4d6a7bd9d64a1e4a68a8fa91d2805e3cafbc6ba30b80a54ff8f6f57e243d0f5"
+      ],
+      "line": 21,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Misc/AFK.lua",
+        "581",
+        "'not (x == y)' can be replaced by 'x ~= y' (if neither side is a table or NaN)",
+        "3aeaf57125c18c486875999345a00e73ce1d4c67319963b288edf1e320f06d0d"
+      ],
+      "line": 206,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Misc/ChatBubbles.lua",
+        "211",
+        "unused variable wipe",
+        "0ef6d4275903b79e63a819b2b4fee2158f27afec5ab219744433b961fe0569cd"
+      ],
+      "line": 7,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Misc/ChatBubbles.lua",
+        "211",
+        "unused variable pairs",
+        "0ef6d4275903b79e63a819b2b4fee2158f27afec5ab219744433b961fe0569cd"
+      ],
+      "line": 7,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Misc/ChatBubbles.lua",
+        "211",
+        "unused variable WorldGetChildren",
+        "ac633951948c591d542745bb4594ae7c254f8e0804e694a24b213ecbe99705fd"
+      ],
+      "line": 14,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Misc/ChatBubbles.lua",
+        "211",
+        "unused variable WorldGetNumChildren",
+        "4e90ce2d18bcd1fc9c9c4a11e103d76dc08176706b8190831004dd26f3d65547"
+      ],
+      "line": 15,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Misc/ChatBubbles.lua",
+        "211",
+        "unused function CreateBubbleBorder",
+        "59fad6348851938fc8393f32dae84b446cfd5bf5813325d8ccfdd9a866fe89bc"
+      ],
+      "line": 106,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Misc/ChatBubbles.lua",
+        "113",
+        "accessing undefined variable C_ChatBubbles",
+        "c96c8dbd63dcdcec7af14ac794243bc4a59c55600693322efc3c5256ed71d170"
+      ],
+      "line": 227,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Misc/ChatBubbles.lua",
+        "113",
+        "accessing undefined variable C_ChatBubbles",
+        "c96c8dbd63dcdcec7af14ac794243bc4a59c55600693322efc3c5256ed71d170"
+      ],
+      "line": 227,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Misc/InfoItemLevel.lua",
+        "211",
+        "unused variable whileOpenEvents",
+        "5d69a1c1fabbfb73266b1edfaa78c806cd33c34c2666c2f77a759bc1ac3aaabe"
+      ],
+      "line": 39,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Misc/RaidUtility.lua",
+        "231",
+        "variable countdownTimer is never accessed",
+        "b74b08c15aa6fd22237a09bf64e6f4ff4fc74e4045cc16149682e5ba1fda8ba3"
+      ],
+      "line": 49,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Misc/RaidUtility.lua",
+        "241",
+        "variable raidMarkers is mutated but never accessed",
+        "b1b1cd9fe263248b745248f74b2208c828f8a44d55db59d82e3b7bf6db5b66ec"
+      ],
+      "line": 136,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Misc/RaidUtility.lua",
+        "412",
+        "variable message was previously defined as an argument on reviewed line",
+        "4fa242626e71962cb092360dac1920462fd90d09f75fa388139f2339017754d2"
+      ],
+      "line": 886,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Nameplates/Elements/Auras.lua",
+        "211",
+        "unused variable unpack",
+        "2e8ef810df02baf85f61c638888112906fff10287882ecdb3e6d206765bc7ec7"
+      ],
+      "line": 7,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Nameplates/Elements/CastBar.lua",
+        "211",
+        "unused variable unpack",
+        "e3be276b401613bcf7bd4100a69ee2ecc8ebf0e2390a4c27eac1ed2dedd2f442"
+      ],
+      "line": 6,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Nameplates/Nameplates.lua",
+        "211",
+        "unused variable LSM",
+        "e507d844e0a802380620f0818bdf09673f1702474a2b7cd8641d43d6612ad796"
+      ],
+      "line": 3,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Nameplates/Nameplates.lua",
+        "211",
+        "unused variable ElvUF",
+        "6847efc90838e9c4835c4a30f09db7eb92f1dd6e4dd4e64d4991dbb97f35bbad"
+      ],
+      "line": 5,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Nameplates/Nameplates.lua",
+        "211",
+        "unused variable select",
+        "0abeed2cbb19c23419f9e6e45004d006ab2525d9ef0ca45d36a3d0136d89cee9"
+      ],
+      "line": 11,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Nameplates/Nameplates.lua",
+        "211",
+        "unused variable WorldGetChildren",
+        "ac633951948c591d542745bb4594ae7c254f8e0804e694a24b213ecbe99705fd"
+      ],
+      "line": 34,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Nameplates/Nameplates.lua",
+        "211",
+        "unused variable WorldGetNumChildren",
+        "4e90ce2d18bcd1fc9c9c4a11e103d76dc08176706b8190831004dd26f3d65547"
+      ],
+      "line": 35,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Nameplates/Nameplates.lua",
+        "211",
+        "unused variable lastChildern",
+        "43fe1c0f7f663fe1f61649368489837a576e405e88e55d23147b4ef8dc7d5367"
+      ],
+      "line": 39,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Nameplates/Nameplates.lua",
+        "211",
+        "unused variable numChildren",
+        "43fe1c0f7f663fe1f61649368489837a576e405e88e55d23147b4ef8dc7d5367"
+      ],
+      "line": 39,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Nameplates/Nameplates.lua",
+        "113",
+        "accessing undefined variable C_NamePlate",
+        "dcef474a15d752f0c8fadf7ae97f7872067461d044394cf101435d87bbb7a703"
+      ],
+      "line": 870,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Nameplates/Nameplates.lua",
+        "113",
+        "accessing undefined variable C_NamePlate",
+        "dcef474a15d752f0c8fadf7ae97f7872067461d044394cf101435d87bbb7a703"
+      ],
+      "line": 870,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Nameplates/StyleFilter.lua",
+        "211",
+        "unused variable rawget",
+        "3fead683d321d1c029044076b01df10661d854587f690b685045e3e318b948e4"
+      ],
+      "line": 6,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Nameplates/StyleFilter.lua",
+        "211",
+        "unused variable rawset",
+        "3fead683d321d1c029044076b01df10661d854587f690b685045e3e318b948e4"
+      ],
+      "line": 6,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Nameplates/StyleFilter.lua",
+        "211",
+        "unused variable setmetatable",
+        "3fead683d321d1c029044076b01df10661d854587f690b685045e3e318b948e4"
+      ],
+      "line": 6,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Nameplates/StyleFilter.lua",
+        "211",
+        "unused variable type",
+        "3fead683d321d1c029044076b01df10661d854587f690b685045e3e318b948e4"
+      ],
+      "line": 6,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Skins/Blizzard/Alerts.lua",
+        "211",
+        "unused variable unpack",
+        "e3be276b401613bcf7bd4100a69ee2ecc8ebf0e2390a4c27eac1ed2dedd2f442"
+      ],
+      "line": 6,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Skins/Blizzard/Debug.lua",
+        "411",
+        "variable button was previously defined on reviewed line",
+        "01c1004055cdfa984b081b3a55469b49eed2809a207459a8666e244e43c21049"
+      ],
+      "line": 152,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Skins/Blizzard/Friends.lua",
+        "211",
+        "unused variable unpack",
+        "e3be276b401613bcf7bd4100a69ee2ecc8ebf0e2390a4c27eac1ed2dedd2f442"
+      ],
+      "line": 7,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Skins/Blizzard/GuildBank.lua",
+        "211",
+        "unused variable unpack",
+        "04697b378471170f23489cdf111539e62cbac9f58973e6710a65a8ec170b3614"
+      ],
+      "line": 5,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Skins/Blizzard/GuildBank.lua",
+        "211",
+        "unused variable GetCurrentGuildBankTab",
+        "18ef108b7cd5622dc990c8ba5d91032f6e5ce4b26a9852f955afc3ec806ea625"
+      ],
+      "line": 8,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Skins/Blizzard/GuildBank.lua",
+        "211",
+        "unused variable GetGuildBankItemLink",
+        "cb9ccc9b8755b5c03496b98cca63ca6f0f9faf0adb90e6d20f7489fe651c32fe"
+      ],
+      "line": 9,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Skins/Blizzard/GuildBank.lua",
+        "211",
+        "unused variable hooksecurefunc",
+        "46f2b7c95607c7dc41766dce3518f570caf6da756b62d84ec1730dc151db2108"
+      ],
+      "line": 10,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Skins/Blizzard/Macro.lua",
+        "211",
+        "unused variable unpack",
+        "e3be276b401613bcf7bd4100a69ee2ecc8ebf0e2390a4c27eac1ed2dedd2f442"
+      ],
+      "line": 6,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Skins/Blizzard/Raid.lua",
+        "211",
+        "unused variable unpack",
+        "ca981a8e8d45358fce1015877b4686b01db943a81ada44dc8072f3b6879194a8"
+      ],
+      "line": 5,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Skins/Blizzard/Spellbook.lua",
+        "211",
+        "unused variable unpack",
+        "e3be276b401613bcf7bd4100a69ee2ecc8ebf0e2390a4c27eac1ed2dedd2f442"
+      ],
+      "line": 5,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Skins/Blizzard/Spellbook.lua",
+        "211",
+        "unused variable IsPassiveSpell",
+        "2bd374ec861924a7d06db1b080b2dc74af3f6538b76e03040fc3f6d7ec6adfcf"
+      ],
+      "line": 8,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Skins/Blizzard/Talent.lua",
+        "211",
+        "unused variable unpack",
+        "e3be276b401613bcf7bd4100a69ee2ecc8ebf0e2390a4c27eac1ed2dedd2f442"
+      ],
+      "line": 6,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Skins/Blizzard/Trainer.lua",
+        "211",
+        "unused variable unpack",
+        "e3be276b401613bcf7bd4100a69ee2ecc8ebf0e2390a4c27eac1ed2dedd2f442"
+      ],
+      "line": 6,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Skins/Skins.lua",
+        "211",
+        "unused variable xpcall",
+        "f5052a91e258a79fd8f379f275285e4a39044e0be046504a90d1f4a54542e560"
+      ],
+      "line": 7,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Tooltip/Tooltip.lua",
+        "211",
+        "unused variable unpack",
+        "68784838bbca19a27bab28c65d30d5934c982c4577974ba3b7f37962cf924e24"
+      ],
+      "line": 9,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Tooltip/Tooltip.lua",
+        "411",
+        "variable UnitIsAFK was previously defined on reviewed line",
+        "dc341b42e2421934061d4e0972d371c40f609764646c45571ee0963e481ea275"
+      ],
+      "line": 53,
+      "reason": "Reviewed inherited native7 diagnostic or WoW tuple/loop scope idiom; source-line bound, no broad diagnostic suppression."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/Tooltip/Tooltip.lua",
+        "221",
+        "variable bankCount is never set",
+        "650a63954442ecd2f920e4cfb00f46fb2487c641b057e0876cfb6b0062cce76d"
+      ],
+      "line": 749,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/UnitFrames/Elements/CastBar.lua",
+        "211",
+        "unused variable unpack",
+        "e3be276b401613bcf7bd4100a69ee2ecc8ebf0e2390a4c27eac1ed2dedd2f442"
+      ],
+      "line": 5,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Modules/UnitFrames/Elements/RaidDebuffs.lua",
+        "211",
+        "unused variable unpack",
+        "e3be276b401613bcf7bd4100a69ee2ecc8ebf0e2390a4c27eac1ed2dedd2f442"
+      ],
+      "line": 5,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Mortoize/LegacyDefaults.lua",
+        "431",
+        "shadowing upvalue E on reviewed line",
+        "ec2ad202127e7e3d497552278558453727196345f369235a41588c24f43389a5"
+      ],
+      "line": 5,
+      "reason": "Deliberate detached legacy/default facade scope; the native owner and transaction regressions guard the intended binding."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Mortoize/LegacyDefaults.lua",
+        "431",
+        "shadowing upvalue L on reviewed line",
+        "ec2ad202127e7e3d497552278558453727196345f369235a41588c24f43389a5"
+      ],
+      "line": 5,
+      "reason": "Deliberate detached legacy/default facade scope; the native owner and transaction regressions guard the intended binding."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Mortoize/LegacyDefaults.lua",
+        "431",
+        "shadowing upvalue E on reviewed line",
+        "ec2ad202127e7e3d497552278558453727196345f369235a41588c24f43389a5"
+      ],
+      "line": 4415,
+      "reason": "Deliberate detached legacy/default facade scope; the native owner and transaction regressions guard the intended binding."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Mortoize/LegacyDefaults.lua",
+        "431",
+        "shadowing upvalue L on reviewed line",
+        "ec2ad202127e7e3d497552278558453727196345f369235a41588c24f43389a5"
+      ],
+      "line": 4415,
+      "reason": "Deliberate detached legacy/default facade scope; the native owner and transaction regressions guard the intended binding."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Mortoize/LegacyDefaults.lua",
+        "431",
+        "shadowing upvalue E on reviewed line",
+        "ec2ad202127e7e3d497552278558453727196345f369235a41588c24f43389a5"
+      ],
+      "line": 4560,
+      "reason": "Deliberate detached legacy/default facade scope; the native owner and transaction regressions guard the intended binding."
+    },
+    {
+      "key": [
+        "ElvUI/Core/Mortoize/LegacyDefaults.lua",
+        "431",
+        "shadowing upvalue L on reviewed line",
+        "ec2ad202127e7e3d497552278558453727196345f369235a41588c24f43389a5"
+      ],
+      "line": 4560,
+      "reason": "Deliberate detached legacy/default facade scope; the native owner and transaction regressions guard the intended binding."
+    },
+    {
+      "key": [
+        "ElvUI_Options/Core/ActionBars.lua",
+        "211",
+        "unused variable SharedButtonOptions",
+        "374cb0568e3b2c08807a76309e209bf3eadc120065040c8db304462274dc2d33"
+      ],
+      "line": 850,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI_Options/Core/Maps.lua",
+        "211",
+        "unused variable C",
+        "b3b495830ad90f4068cb6aee37e38c2302dbafc241b4448c13a65ad64678be47"
+      ],
+      "line": 2,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI_Options/Core/Skins.lua",
+        "211",
+        "unused variable C",
+        "b3b495830ad90f4068cb6aee37e38c2302dbafc241b4448c13a65ad64678be47"
+      ],
+      "line": 2,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI_Options/Core/Skins.lua",
+        "211",
+        "unused variable BL",
+        "7ab5f3c5c8d5598f676e42870d4b3fc7703169652cc62a5f616b5d32bcda4a32"
+      ],
+      "line": 3,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    },
+    {
+      "key": [
+        "ElvUI_Options/Core/Tags.lua",
+        "211",
+        "unused variable C",
+        "b3b495830ad90f4068cb6aee37e38c2302dbafc241b4448c13a65ad64678be47"
+      ],
+      "line": 2,
+      "reason": "Reviewed inherited unused alias, result or inactive placeholder; exact source line is frozen and any new diagnostic blocks."
+    }
+  ]
+}

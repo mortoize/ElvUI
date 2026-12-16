@@ -1259,7 +1259,8 @@ do
 		local auraBarColors = E.global.unitframe.AuraBarColors
 		for spell, info in pairs(auraBarColors) do
 			if type(spell) == "string" then
-				local _, _, _, _, _, _, spellID = E:GetSpellInfo(spell)
+				local spellInfo = E:GetSpellInfo(spell)
+				local spellID = spellInfo and spellInfo.spellID
 				if spellID and not auraBarColors[spellID] then
 					auraBarColors[spellID] = info
 					auraBarColors[spell] = nil
