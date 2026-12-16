@@ -11,6 +11,9 @@ max_string_line_length = false
 max_comment_line_length = false
 
 exclude_files = {
+	"ElvUI_Libraries/**",
+	"Development/Fixtures/**",
+	"dist/**",
 	"./.git",
 	"./.github",
 	"./.lua",
