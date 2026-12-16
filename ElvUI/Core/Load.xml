@@ -1,0 +1,19 @@
+<Ui xmlns='http://www.blizzard.com/wow/ui/'>
+	<Script file='init.lua'/>
+	<Include file ='Developer\Load_Developer.xml'/>
+	<Include file ='..\Locales\Load_Locales.xml'/>
+	<Include file ='Media\Load_Media.xml'/>
+	<Include file ='Defaults\Load_Defaults.xml'/>
+	<Include file ='General\Load_General.xml'/>
+	<Include file ='Layout\Load_Layout.xml'/>
+	<Include file ='Modules\Load_Modules.xml'/>
+	<Include file ='Filters\Load_Filters.xml'/>
+	<Script file='Mortoize/LegacyDefaults.lua'/>
+	<Script file='Mortoize/ProfileMigration.lua'/>
+	<Script file='Mortoize/Bindings.lua'/>
+	<Script file='Mortoize/ProfileCompat.lua'/>
+	<Script file='Mortoize/LegacySkin.lua'/>
+	<Script file='Mortoize/MinimapLease.lua'/>
+	<Script file='Mortoize/TreeScan.lua'/>
+	<Script file='Mortoize/RaidBuffReminder.lua'/>
+</Ui>

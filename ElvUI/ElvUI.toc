@@ -1,20 +1,14 @@
-## Interface: 30300
-## Author: Elv, Bunny
-## Version: 6.09
-## Title: |cff1784d1E|r|cffe5e3e3lvUI|r
-## Notes: User Interface replacement AddOn for World of Warcraft.
+## X-Mortoize-Release: 2026.12.16-Mortoize-RC1
+## X-Mortoize-Build: 2026.12.16-Mortoize-ElvUI7-RC1
+## X-Mortoize-Cohort: 2026.12.16-Mortoize-ElvUI7-RC1
+## Title: |cff1784d1E|cff3399d1l|cff4daed1v|cff66c3d1U|cff80d8d1I|r
+## Notes: User Interface Replacement
+## Author: Elv, Simpy - Backported by Bunny67, Loaal, Apollyonn, Crum
+## Version: 7.01
 ## SavedVariables: ElvDB, ElvPrivateDB
 ## SavedVariablesPerCharacter: ElvCharacterDB
-## OptionalDeps: Blizzard_DebugTools, SharedMedia, Tukui, ButtonFacade
-## X-oUF: ElvUF
+## OptionalDeps: Blizzard_DebugTools, SharedMedia, Tukui, Masque, BigWigs, LibButtonFacade
+## RequiredDeps: ElvUI_Libraries
+## Interface: 30300
 
-Developer\Load_Developer.xml
-Libraries\Load_Libraries.xml
-Init.lua
-Locales\Load_Locales.xml
-Media\Load_Media.xml
-Settings\Load_Config.xml
-Core\Load_Core.xml
-Layout\Load_Layout.xml
-Modules\Load_Modules.xml
-## X-Mortoize-Release: 2026.12.11-RC1
+Core\Load.xml

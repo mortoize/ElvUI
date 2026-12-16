@@ -11,12 +11,18 @@ assignees: ''
 <!--- Please give a short description of the issue here -->
 
 
-**Version Number**
-<!--- Provide the version number here (the actual number, do not say "latest") -->
+**Which addon?**
+<!--- ElvUI, ElvUI_Enhanced, ElvUI_AddOnSkins, or another addon (name it and its version) -->
+
+
+**/estatus Screenshot**
+<!--- Required. Type /estatus in game and paste a screenshot of the window here. -->
+<!--- It shows your ElvUI version, settings and plugin versions, so do not just write "latest". -->
 
 
 **Steps to Reproduce**
 <!--- Provide all the steps necessary to reproduce the problem -->
+<!--- Include screenshots at each step -->
 1. Step 1
 2. Step 2
 3. Step 3
@@ -32,8 +38,8 @@ assignees: ''
 
 
 **Only ElvUI Enabled**
-<!--- Please provide information about whether or not you can reproduce it -->
-<!--- when ElvUI is the only addon enabled -->
+<!--- Please tell us whether you can reproduce it when ElvUI is the only addon enabled. -->
+<!--- Type /edebug on to test this, and /edebug off when you are done. -->
 
 
 **Blizzard Issue?**
@@ -43,10 +49,11 @@ assignees: ''
 
 **Additional Information**
 <!--- Please provide any additional information here -->
+<!--- This fork only fixes bugs. Feature requests are out of scope. -->
 
 
 **Error Log**
-<!--- If you received an error then please post it in the empty space below, -->
+<!--- If you received a Lua error, post its text in the empty space below (for example from BugSack), -->
 <!--- so that the error is wrapped in the 3 backquotes (before and after) -->
 ```
 
