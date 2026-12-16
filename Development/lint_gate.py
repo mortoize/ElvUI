@@ -7,6 +7,7 @@ from collections import Counter
 import subprocess,sys,json,re,hashlib
 ROOT=Path(__file__).resolve().parents[1]
 def key(path,code,message,line):
+ message=re.sub(r"'([A-Za-z_][A-Za-z0-9_]*)'",r'\1',message)
  message=re.sub(r' on line \d+',' on reviewed line',message)
  return (path,code,message,hashlib.sha256(line.strip().encode()).hexdigest())
 def main():
