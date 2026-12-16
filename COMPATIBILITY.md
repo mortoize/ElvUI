@@ -1,6 +1,6 @@
 # ElvUI7 candidate compatibility
 
-Core feature candidate: **2026.12.16-Mortoize-RC2**, build **2026.12.16-Mortoize-ElvUI7-RC2**.
+Core feature candidate: **2026.12.16-Mortoize-RC3**, build **2026.12.16-Mortoize-ElvUI7-RC3**.
 It targets original WotLK 3.3.5a (12340 / Interface 30300), Lua 5.1 and LuaJIT.
 
 When using ElvUI, install all three directories from the same Mortoize ElvUI
@@ -15,7 +15,7 @@ Pinned source family:
 - [Enhanced 1.06, BigTerrick 973e3cd1](https://github.com/BigTerrick/ElvUI_Enhanced/commit/973e3cd1c3f84494aa4feb3265db6369bff98fb7)
 
 The three core roots must have the same build. The reviewed companion RC1
-packages remain compatible; their release labels need not match this RC2.
+packages remain compatible; their release labels need not match this RC3.
 Compatibility depends on API/schema capabilities. Legacy profile providers may
 register a pure `RegisterLegacyInputAdapter(owner, version, normalize)` callback
 when `ProfileMigration.legacyInputAdapters == 1`. It receives a detached legacy
@@ -23,6 +23,15 @@ profile plus scalar hints before conversion; private/global scopes and the
 original raw migration archive remain owned by the core. Unrecognized alias
 collisions still reject before writes. Register during addon load, before native
 DB initialization. This optional extension keeps the existing Stage schema1.
+
+RC3 fixes two startup regressions found with RC2. Older tag plugins may use
+`ElvUI.oUF`; this load-time export now points to the same native framework and
+tag registry as `E.oUF`. Binding migration validates the named commands declared
+in `ElvUI/Bindings.xml`, before ActionBars creates their display labels. Existing
+binding freshness checks, save validation and transactional rollback remain in
+place. No plugin replacement or manual SavedVariables edit is required for these
+two fixes. Tests cover the early exports, all 60 named command targets, late
+native labels and rejection of an unknown command even with a display label.
 
 Exact installer and file SHA256 values are recorded in the
 deployment receipt. Native upstream Version fields are retained in forks;

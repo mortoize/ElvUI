@@ -1,5 +1,11 @@
 local E=unpack(ElvUI)
 local M=E.Mortoize.ProfileMigration
+-- Named commands declared in ElvUI/Bindings.xml. Their display labels are
+-- created later by ActionBars:Initialize, after profile migration has run.
+local nativeCommands={}
+for _,bar in ipairs({2,7,8,9,10})do
+ for button=1,12 do nativeCommands['ELVUIBAR'..bar..'BUTTON'..button]=true end
+end
 -- A complete before-image is built before changing any binding. Standard
 -- Blizzard MULTIACTIONBAR commands deliberately keep their original meaning.
 function M:PlanNativeBindings(legacy)
@@ -17,9 +23,9 @@ function M:PlanNativeBindings(legacy)
  end
  for _,old in ipairs(commands)do
   local target=self.command(old)
-  -- Binding labels for named commands are defined by the native Bindings.xml;
-  -- CLICK commands refer to buttons created after DB conversion.
-  if not target:match('^CLICK ')and not _G['BINDING_NAME_'..target]then error('Missing native command: '..target,0)end
+  -- CLICK commands refer to buttons created after DB conversion. Named
+  -- commands must belong to our XML declarations, independently of labels.
+  if not target:match('^CLICK ')and not nativeCommands[target]then error('Missing native command: '..target,0)end
   local keys={GetBindingKey(old)}
   for _,key in ipairs(keys)do
    if type(key)~='string'or key==''or seen[key]then error('Ambiguous binding key.',0)end

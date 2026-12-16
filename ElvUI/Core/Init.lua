@@ -47,6 +47,9 @@ E.callbacks = E.callbacks or CallbackHandler:New(E)
 E.wowpatch, E.wowbuild, E.wowdate, E.wowtoc = GetBuildInfo()
 E.locale = GetLocale()
 E.oUF = _G.ElvUF
+-- Older plugins import the framework from the engine container during load.
+-- Keep both exports on the native instance, including its shared tag registry.
+Engine.oUF = E.oUF
 
 Engine[1] = E
 Engine[2] = {}

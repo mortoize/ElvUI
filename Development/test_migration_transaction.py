@@ -28,10 +28,6 @@ function SaveBindings(set)
  assert(set==keySet);SaveCalls=SaveCalls+1
  if failSave then failSave=nil;return false end
 end
-for button=1,12 do
- _G['BINDING_NAME_ELVUIBAR2BUTTON'..button]='Bar2'
- for bar=7,10 do _G['BINDING_NAME_ELVUIBAR'..bar..'BUTTON'..button]='Extra'end
-end
 '''
 
 def game(rt):
