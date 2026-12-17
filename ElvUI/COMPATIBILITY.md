@@ -2,7 +2,7 @@
 
 Original WotLK 3.3.5a / build 12340 / Interface 30300; Lua 5.1 and LuaJIT.
 
-Current fix candidate: **2026.12.17-Mortoize-RC7**. The RC6 release table below
+Current maintenance release: **2026.12.17-Mortoize-RC7**. The RC6 release table below
 records the accepted base; its companion packages remain API-compatible.
 The upstream core version remains **7.01**. Maintained core package:
 **2026.12.17-Mortoize-RC6**; Mortoize API **1**, optional
@@ -76,7 +76,7 @@ metadata/documentation only relative to the accepted RC5 Lua implementation.
 Exact source commits, file hashes and test evidence accompany each release.
 
 
-## RC7 candidate: native popup and threat-color fixes
+## RC7: accepted native popup and threat-color fixes
 
 The tooltip layout adapter checks every required native script before adding
 state or hooks. Ordinary Frames such as AutoCompleteBox keep their existing
@@ -90,5 +90,6 @@ values remain unchanged; no module is enabled and no palette/profile is rewritte
 
 Both recorded failures reproduce against RC6. Source and actual-ZIP regressions
 exercise strict native script capability, the actual popup skin callbacks and
-the actual oUF color producer on Lua5.1 and LuaJIT. Native ingame acceptance of
-RC7 is pending. Install the three RC7 core directories together.
+the actual oUF color producer on Lua5.1 and LuaJIT. The user accepted the installed RC7 fixes on 2026-12-17. This numbered RC
+does not claim exhaustive raid/combat/performance acceptance. Install the three
+RC7 core directories together.
