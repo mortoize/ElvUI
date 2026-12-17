@@ -1,4 +1,4 @@
-# ElvUI 2026.12.17-Mortoize-RC1
+# ElvUI 2026.12.17-Mortoize-RC2
 
 Keeps product navigation visible when opening deep configuration links under the new hidden main tree. Adds optionsNavigation=1 without changing Mortoize API1 or profile/storage schemas. Supports existing string routes and array routes, native trees/tabs/selects, optional plugin pages and invalid-route rejection.
 
