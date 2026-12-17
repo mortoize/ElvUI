@@ -1,3 +1,5 @@
+> Mortoize maintenance candidate: install the Core, Libraries and Options roots from the same verified installer. See [compatibility and API boundaries](COMPATIBILITY.md) and [maintenance release process](MORTOIZE_RELEASE.md). Upstream installation instructions below describe the upstream distribution.
+
 <p align="center">
   <img src="media/ElvUILogoLarge.png" alt="ElvUI 7" width="250">
 </p>

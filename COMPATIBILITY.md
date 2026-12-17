@@ -69,3 +69,12 @@ The optional `/mtip start` command records at most 24 geometry-only samples over
 report. `/mtip stop` cancels capture. It exports no tooltip text, player names,
 GUIDs, item links, Notes or SavedVariables and changes no tooltip geometry.
 It is disabled by default; native geometry/root-cause acceptance is pending.
+
+
+## EC and tooltip presentation candidate (2026-12-17)
+
+`optionsNavigation=1` keeps the native product tree visible when opening a deep page through `E:MortoizeOpenOptions(path)`. `tooltipLayout=1` provides `E.Mortoize:QueueTooltipLayout(tooltip, force)` for bounded, read-only native geometry finalization. Missing capabilities retain the consumer's normal ElvUI route. Compatibility uses APIs and schemas, not matching RC labels.
+
+The tooltip adapter coalesces one deferred refresh per tooltip and cancels stale work on clear/hide. It reads geometry only; no text, GUID, Note, score, anchor or font is changed. Native rendering acceptance remains pending. `/mtip layoutoff` and `/mtip layouton` permit a RAM-only A/B; a reload restores the default. `/mtip start` is a separate bounded diagnostic and itself affects native layout, so final visual checks must run with capture stopped. The export window uses a named native ScrollFrame.
+
+Mortoize compatibility settings now use five tree pages with English/Hungarian captions. Their existing leaf callbacks and profile/private setting owners are retained. The presentation language selector belongs to this compatibility page only.

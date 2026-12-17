@@ -15,7 +15,7 @@ class LoaderContract(unittest.TestCase):
     def test_native_loader_paths_and_provider_order_precede_actual_consumers(self):
         order = loader_order(payload(), ROOTS)
         base = 'ElvUI/Core/Mortoize/'
-        providers = ['Base', 'OptionsNavigation', 'TooltipDiagnostics', 'WorldScan', 'LegacyDefaults', 'ProfileMigration', 'Bindings',
+        providers = ['Base', 'OptionsNavigation', 'TooltipDiagnostics', 'TooltipLayout', 'WorldScan', 'LegacyDefaults', 'ProfileMigration', 'Bindings',
                      'ProfileCompat', 'LegacySkin', 'MinimapLease', 'TreeScan', 'RaidBuffReminder']
         for name in providers:
             self.assertEqual(order.count(base + name + '.lua'), 1)
@@ -70,7 +70,7 @@ class LoaderContract(unittest.TestCase):
                         end=text.index('\nlocal function ',start)
                         # The native module's OnUpdate closure retains discovery.
                         v.execute(text[start:end]+'\nColdDiscoveries[#ColdDiscoveries+1]=discovery')
-                self.assertEqual(len(loaded),12)
+                self.assertEqual(len(loaded),13)
                 self.assertEqual(v.eval('E.Mortoize:GetCapabilities().optionsNavigation'),1)
                 self.assertIsNone(v.eval('E.Mortoize.TooltipDiagnostics.untilTime'))
                 v.execute('''

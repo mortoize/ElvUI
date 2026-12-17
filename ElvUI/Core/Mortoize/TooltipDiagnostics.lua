@@ -110,6 +110,8 @@ if E.RegisterChatCommand then
   if message=='start' then D:Start();E:Print('Tooltip geometry: 30s capture armed. Hover a unit or item, then /mtip export.')
   elseif message=='export' then D:Export()
   elseif message=='stop' then D:Stop()
+  elseif message=='layoutoff' and M.TooltipLayout then D:Stop();M.TooltipLayout:SetEnabled(false);E:Print('Tooltip layout diagnostic: off until /mtip layouton or reload.')
+  elseif message=='layouton' and M.TooltipLayout then M.TooltipLayout:SetEnabled(true);E:Print('Tooltip layout diagnostic: on.')
   else E:Print('/mtip start | /mtip export | /mtip stop') end
  end)
 end

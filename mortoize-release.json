@@ -2,8 +2,8 @@
   "schema": 1,
   "addon": "ElvUI",
   "repository": "mortoize/ElvUI",
-  "version": "2026.12.17-Mortoize-RC3",
-  "asset": "ElvUI-2026.12.17-Mortoize-RC3.zip",
+  "version": "2026.12.17-Mortoize-RC4",
+  "asset": "ElvUI-2026.12.17-Mortoize-RC4.zip",
   "roots": [
     "ElvUI",
     "ElvUI_Libraries",
@@ -745,7 +745,8 @@
     "ElvUI_Options/Locales/zhCN.lua": "ElvUI_Options/Locales/zhCN.lua",
     "ElvUI_Options/Locales/zhTW.lua": "ElvUI_Options/Locales/zhTW.lua",
     "ElvUI/Core/Mortoize/OptionsNavigation.lua": "ElvUI/Core/Mortoize/OptionsNavigation.lua",
-    "ElvUI/Core/Mortoize/TooltipDiagnostics.lua": "ElvUI/Core/Mortoize/TooltipDiagnostics.lua"
+    "ElvUI/Core/Mortoize/TooltipDiagnostics.lua": "ElvUI/Core/Mortoize/TooltipDiagnostics.lua",
+    "ElvUI/Core/Mortoize/TooltipLayout.lua": "ElvUI/Core/Mortoize/TooltipLayout.lua"
   },
   "native_versions": {
     "ElvUI": "7.01",
@@ -753,7 +754,7 @@
     "ElvUI_Options": "7.01"
   },
   "frozen_files": {},
-  "expected_tests": 31,
+  "expected_tests": 35,
   "base_branch": "master",
   "repository_layout": "addon_roots",
   "test_directory": "Development"

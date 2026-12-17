@@ -847,6 +847,7 @@ function TT:SetStyle(tt)
 	if not tt or (tt == E.ScanTooltip) then
 		return
 	end
+	if E.Mortoize.AttachTooltipLayout then E.Mortoize:AttachTooltipLayout(tt) end
 
 	tt.customBackdropAlpha = TT.db.colorAlpha
 	tt:SetTemplate("Transparent")

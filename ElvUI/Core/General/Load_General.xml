@@ -36,5 +36,6 @@
 	<Script file='..\Mortoize\Base.lua'/>
 	<Script file='..\Mortoize\OptionsNavigation.lua'/>
 	<Script file='..\Mortoize\TooltipDiagnostics.lua'/>
+	<Script file='..\Mortoize\TooltipLayout.lua'/>
 	<Script file='..\Mortoize\WorldScan.lua'/>
 </Ui>

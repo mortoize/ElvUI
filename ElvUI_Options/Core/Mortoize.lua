@@ -43,4 +43,60 @@ args.reminder.args.position={type='select',order=4,name='Position',values={LEFT=
 args.reminder.args.font={type='select',order=5,name='Font',dialogControl='LSM30_Font',values=AceGUIWidgetLSMlists.font,get=function()return E.db.general.reminder.font end,set=function(_,value)E.db.general.reminder.font=value;E:UpdateMisc()end}
 args.reminder.args.fontSize={type='range',order=6,name='Font size',min=5,max=40,step=1,get=function()return E.db.general.reminder.fontSize end,set=function(_,value)E.db.general.reminder.fontSize=value;E:UpdateMisc()end}
 args.reminder.args.fontOutline={type='select',order=7,name='Font outline',values={NONE='None',OUTLINE='Outline',THICKOUTLINE='Thick outline',MONOCHROMEOUTLINE='Monochrome outline'},get=function()return E.db.general.reminder.fontOutline end,set=function(_,value)E.db.general.reminder.fontOutline=value;E:UpdateMisc()end}
-E.Options.args.mortoizeCompatibility={type='group',name='Mortoize compatibility',order=98,args=args}
+-- Each topic is a real page in the ElvUI 7 reader. The original leaf objects
+-- retain their callbacks and storage; only their presentation parent changes.
+local captions={
+ ['Mortoize compatibility']='Mortoize kompatibilitás',
+ ['Overview']='Áttekintés',['Legacy preferences']='Korábbi beállítások',
+ ['DataTexts']='DataTexts',['Raid buff reminder']='Raid Buff-emlékeztető',
+ ['Native settings']='Natív beállítások',
+ ['Transparent action buttons']='Áttetsző akciógombok',
+ ['Transparent action bar backdrops']='Áttetsző akciósávhátterek',
+ ['Quest item border colors']='Quest itemek keretszínei',
+ ['NPC ID']='NPC ID',['Spell ID']='Spell ID',
+ ['Totem tracker in this profile']='Totemkövető ebben a profilban',
+ ['Automatic green BoE rolls']='Automatikus roll zöld BoE itemekre',
+ ['Lock chat positions']='Chatablakok helyének rögzítése',
+ ['Time format (strftime)']='Időformátum (strftime)',
+ ['Date format (strftime)']='Dátumformátum (strftime)',
+ ['Use native shared datatext preferences']='Natív közös DataText-beállítások használata',
+ ['Threat bar position']='Threat-sáv helye',
+ ['Left chat datatext panel']='Bal chat DataText-panel',
+ ['Right chat datatext panel']='Jobb chat DataText-panel',['Native mover']='Natív mover',
+ ['Use native aura bar dimensions']='Natív aurasávméretek használata',
+ ['Use native button skin settings']='Natív gombmegjelenítés használata',
+ ['enable']='Bekapcsolás',['durations']='Időtartamok',['reverse']='Fordított működés',
+ ['Position']='Elhelyezés',['Font']='Betűtípus',['Font size']='Betűméret',
+ ['Font outline']='Betűkörvonal',['Left']='Bal',['Right']='Jobb',
+ ['None']='Nincs',['Outline']='Körvonal',['Thick outline']='Vastag körvonal',
+ ['Monochrome outline']='Monokróm körvonal',
+ ['ElvUI 6 profile preferences retained in this profile. Native ElvUI 7 settings remain available in their usual pages. Install Core, Libraries and Options from the same Mortoize package.']='Az ElvUI 6-ból megőrzött beállítások erre a profilra vonatkoznak. Az ElvUI 7 natív beállításai a megszokott oldalakon érhetők el. A Core, Libraries és Options mappát ugyanabból a Mortoize-csomagból telepítsd.'
+}
+local function text(value)
+ local language=M:CompatFlag('presentation','language',E.locale or'enUS')
+ return language=='huHU'and captions[value]or value
+end
+local pages={}
+local function page(key,name,order,keys)
+ local children={}
+ for _,leaf in ipairs(keys)do children[leaf]=args[leaf]end
+ pages[key]={type='group',name=function()return text(name)end,order=order,args=children}
+end
+page('overview','Overview',1,{'description'})
+page('legacy','Legacy preferences',2,{'actionbartransparentButtons','actionbartransparentBackdrops','bagColorsquestItemColors','tooltipIDsnpcID','tooltipIDsspellID','legacyFeaturestotemTrackerEnabled','legacyFeaturesautoRoll','chatlockPositions','threatPosition'})
+page('datatexts','DataTexts',3,{'timeFormat','dateFormat','nativeDataTexts'})
+pages.reminder=args.reminder;pages.reminder.inline=false;pages.reminder.order=4
+page('native','Native settings',5,{'nativeAura','nativeSkin'})
+local function localize(node)
+ if type(node.name)=='string'then local name=node.name;node.name=function()return text(name)end end
+ if type(node.values)=='table'then local values=node.values;node.values=function()local out={};for k,v in pairs(values)do out[k]=text(v)end;return out end end
+ for _,child in pairs(node.args or{})do localize(child)end
+end
+for _,node in pairs(args)do localize(node)end
+pages.overview.args.language={type='select',order=2,name='Language / Nyelv',values={enUS='English',huHU='Magyar'},
+ get=function()return M:CompatFlag('presentation','language',E.locale or'enUS')=='huHU'and'huHU'or'enUS'end,
+ set=function(_,value)
+  if value~='enUS'and value~='huHU'then return end
+  local c=E.db.mortoizeCompat;c.presentation=c.presentation or{};c.presentation.language=value
+ end}
+E.Options.args.mortoizeCompatibility={type='group',name=function()return text('Mortoize compatibility')end,order=98,childGroups='tree',args=pages}

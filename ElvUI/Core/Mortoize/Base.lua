@@ -56,6 +56,7 @@ function M:GetCapabilities()
  local out = { api = 1, profileFamily = self.profileFamily }
  if type(E.MortoizeOpenOptions) == 'function' then out.optionsOpen = 1 end
  if type(self.SelectOptionsPath) == 'function' then out.optionsNavigation = 1 end
+ if type(self.QueueTooltipLayout) == 'function' then out.tooltipLayout = 1 end
  local gui = E.Libs and E.Libs.AceGUI
  if gui and gui:GetWidgetVersion('EditBox-ElvUI') and gui:GetWidgetVersion('MultiLineEditBox-ElvUI') and gui:GetWidgetVersion('Slider-ElvUI') then out.nativeWidgets = 1 end
  if self.ProfileMigration and self.ProfileMigration.Stage then out.profileMigration = 1 end
