@@ -2,6 +2,7 @@ local E = unpack(ElvUI)
 local M = E.Mortoize
 local T = {enabled=true,states=setmetatable({},{__mode='k'}),pending=setmetatable({},{__mode='k'})}
 M.TooltipLayout=T
+local tooltipScripts={'OnTooltipCleared','OnHide','OnTooltipSetUnit','OnTooltipSetItem','OnShow'}
 local frame=CreateFrame('Frame')
 local function read(object,key)
  local fn=object and object[key]
@@ -45,7 +46,15 @@ function M:QueueTooltipLayout(tooltip,force)
  frame:SetScript('OnUpdate',flush)
 end
 function M:AttachTooltipLayout(tooltip)
- if not tooltip or T.states[tooltip] or type(tooltip.HookScript)~='function' then return end
+ local kind=type(tooltip)
+ if (kind~='table' and kind~='userdata') or T.states[tooltip] then return end
+ if type(tooltip.HookScript)~='function' or type(tooltip.HasScript)~='function' then return end
+ -- SetStyle also skins ordinary popup Frames (for example AutoCompleteBox).
+ -- Check every native script before adding state or any tooltip-only hook.
+ for _,event in ipairs(tooltipScripts)do
+  local ok,supported=pcall(tooltip.HasScript,tooltip,event)
+  if not ok or supported~=true then return end
+ end
  local state={generation=0};T.states[tooltip]=state
  local function clear()state.generation=state.generation+1;state.last=nil;T.pending[tooltip]=nil end
  tooltip:HookScript('OnTooltipCleared',clear);tooltip:HookScript('OnHide',clear)

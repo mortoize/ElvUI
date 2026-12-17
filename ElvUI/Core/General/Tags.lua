@@ -528,14 +528,25 @@ E:AddTag("namecolor", "UNIT_TARGET", function(unit)
 	return _TAGS.classcolor(unit)
 end)
 
+local function ValidReactionRGB(r, g, b)
+	return type(r) == "number" and r >= 0 and r <= 1
+		and type(g) == "number" and g >= 0 and g <= 1
+		and type(b) == "number" and b >= 0 and b <= 1
+end
+
 E:AddTag("reactioncolor", "UNIT_NAME_UPDATE UNIT_FACTION", function(unit)
 	local unitReaction = UnitReaction(unit, "player")
-	if unitReaction then
-		local color = ElvUF.colors.reaction[unitReaction]
-		return Hex(color.r, color.g, color.b)
-	else
-		return "|cFFc2c2c2"
+	local color = unitReaction and ElvUF.colors.reaction[unitReaction]
+	if type(color) == "table" then
+		local r, g, b = color.r, color.g, color.b
+		if not ValidReactionRGB(r, g, b) then
+			r, g, b = color[1], color[2], color[3]
+		end
+		if ValidReactionRGB(r, g, b) then
+			return Hex(r, g, b)
+		end
 	end
+	return "|cFFc2c2c2"
 end)
 
 E:AddTag("smartlevel", "UNIT_LEVEL PLAYER_LEVEL_UP", function(unit)

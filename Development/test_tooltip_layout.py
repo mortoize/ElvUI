@@ -11,7 +11,8 @@ function CreateFrame()local f={scripts={}};function f:SetScript(k,v)self.scripts
 function Tick()local f=frames[1];if f.scripts.OnUpdate then f.scripts.OnUpdate()end end
 function Tooltip(name)
  local t={shown=true,scripts={},width=200,left=100,count=2}
- function t:HookScript(k,fn)local old=self.scripts[k];self.scripts[k]=function(...)if old then old(...)end;fn(...)end end
+ function t:HasScript(k)return k=='OnShow'or k=='OnHide'or k=='OnTooltipCleared'or k=='OnTooltipSetItem'or k=='OnTooltipSetUnit'end
+ function t:HookScript(k,fn)assert(self:HasScript(k),'Unsupported native tooltip script');local old=self.scripts[k];self.scripts[k]=function(...)if old then old(...)end;fn(...)end end
  function t:GetName()return name end
  function t:IsShown()return self.shown end
  function t:GetLeft()metrics=metrics+1;return self.left end

@@ -1,6 +1,9 @@
 # ElvUI7 compatibility — accepted maintenance release
 
 Original WotLK 3.3.5a / build 12340 / Interface 30300; Lua 5.1 and LuaJIT.
+
+Current fix candidate: **2026.12.17-Mortoize-RC7**. The RC6 release table below
+records the accepted base; its companion packages remain API-compatible.
 The upstream core version remains **7.01**. Maintained core package:
 **2026.12.17-Mortoize-RC6**; Mortoize API **1**, optional
 `optionsNavigation=1` and `tooltipLayout=1`.
@@ -71,3 +74,21 @@ raid/combat/locale/performance or every third-party addon acceptance. Source and
 actual installer tests run on both Lua engines. The core RC6 changes release
 metadata/documentation only relative to the accepted RC5 Lua implementation.
 Exact source commits, file hashes and test evidence accompany each release.
+
+
+## RC7 candidate: native popup and threat-color fixes
+
+The tooltip layout adapter checks every required native script before adding
+state or hooks. Ordinary Frames such as AutoCompleteBox keep their existing
+ElvUI skin and receive no tooltip-only callbacks. Real native/custom tooltips
+retain the same read-only layout finalization, generation and hide/clear rules.
+
+Threat colors accept numeric, named and hybrid RGB tables, with a neutral
+fallback for absent or invalid values. The threat bar and reactioncolor tag
+work with UnitFrames disabled. Existing configured colors and the native threat
+values remain unchanged; no module is enabled and no palette/profile is rewritten.
+
+Both recorded failures reproduce against RC6. Source and actual-ZIP regressions
+exercise strict native script capability, the actual popup skin callbacks and
+the actual oUF color producer on Lua5.1 and LuaJIT. Native ingame acceptance of
+RC7 is pending. Install the three RC7 core directories together.

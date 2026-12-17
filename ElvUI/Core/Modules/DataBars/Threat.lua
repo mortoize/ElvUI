@@ -20,6 +20,25 @@ local UNKNOWN = UNKNOWN
 
 local tankStatus = { [0] = 3, 2, 1, 0 }
 
+local function ValidRGB(r, g, b)
+	return type(r) == "number" and r >= 0 and r <= 1
+		and type(g) == "number" and g >= 0 and g <= 1
+		and type(b) == "number" and b >= 0 and b <= 1
+end
+
+local function ThreatColor(color)
+	if type(color) == "table" then
+		local r, g, b = color.r, color.g, color.b
+		if not ValidRGB(r, g, b) then
+			r, g, b = color[1], color[2], color[3]
+		end
+		if ValidRGB(r, g, b) then
+			return r * 255, g * 255, b * 255
+		end
+	end
+	return 194, 194, 194
+end
+
 function DB:ThreatBar_GetLargestThreatOnList(percent)
 	local largestValue, largestUnit = 0, nil
 	for unit, threatPercent in next, DB.StatusBars.Threat.list do
@@ -36,14 +55,11 @@ function DB:ThreatBar_GetColor(unit)
 	local unitReaction = UnitReaction(unit, "player")
 	local _, unitClass = UnitClass(unit)
 	if UnitIsPlayer(unit) then
-		local class = E:ClassColor(unitClass)
-		if not class then
-			return 194, 194, 194
-		end
-		return class.r * 255, class.g * 255, class.b * 255
+		return ThreatColor(E:ClassColor(unitClass))
 	elseif unitReaction then
-		local reaction = ElvUF.colors.reaction[unitReaction]
-		return reaction.r * 255, reaction.g * 255, reaction.b * 255
+		-- oUF's base palette is numeric; UnitFrames adds named fields only
+		-- when enabled. DataBars must also work without that module.
+		return ThreatColor(ElvUF.colors.reaction[unitReaction])
 	else
 		return 194, 194, 194
 	end
