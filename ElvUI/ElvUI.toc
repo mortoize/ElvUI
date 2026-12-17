@@ -1,6 +1,6 @@
-## X-Mortoize-Release: 2026.12.17-Mortoize-RC5
-## X-Mortoize-Build: 2026.12.17-Mortoize-ElvUI7-RC3
-## X-Mortoize-Cohort: 2026.12.17-Mortoize-ElvUI7-RC3
+## X-Mortoize-Release: 2026.12.17-Mortoize-RC6
+## X-Mortoize-Build: 2026.12.17-Mortoize-ElvUI7-RC6
+## X-Mortoize-Cohort: 2026.12.17-Mortoize-ElvUI7-RC6
 ## Title: |cff1784d1E|cff3399d1l|cff4daed1v|cff66c3d1U|cff80d8d1I|r
 ## Notes: User Interface Replacement
 ## Author: Elv, Simpy - Backported by Bunny67, Loaal, Apollyonn, Crum
