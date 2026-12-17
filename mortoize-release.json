@@ -2,8 +2,8 @@
   "schema": 1,
   "addon": "ElvUI",
   "repository": "mortoize/ElvUI",
-  "version": "2026.12.17-Mortoize-RC4",
-  "asset": "ElvUI-2026.12.17-Mortoize-RC4.zip",
+  "version": "2026.12.17-Mortoize-RC5",
+  "asset": "ElvUI-2026.12.17-Mortoize-RC5.zip",
   "roots": [
     "ElvUI",
     "ElvUI_Libraries",
@@ -754,7 +754,7 @@
     "ElvUI_Options": "7.01"
   },
   "frozen_files": {},
-  "expected_tests": 35,
+  "expected_tests": 36,
   "base_branch": "master",
   "repository_layout": "addon_roots",
   "test_directory": "Development"

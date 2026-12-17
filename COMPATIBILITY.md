@@ -78,3 +78,6 @@ It is disabled by default; native geometry/root-cause acceptance is pending.
 The tooltip adapter coalesces one deferred refresh per tooltip and cancels stale work on clear/hide. It reads geometry only; no text, GUID, Note, score, anchor or font is changed. Native rendering acceptance remains pending. `/mtip layoutoff` and `/mtip layouton` permit a RAM-only A/B; a reload restores the default. `/mtip start` is a separate bounded diagnostic and itself affects native layout, so final visual checks must run with capture stopped. The export window uses a named native ScrollFrame.
 
 Mortoize compatibility settings now use five tree pages with English/Hungarian captions. Their existing leaf callbacks and profile/private setting owners are retained. The presentation language selector belongs to this compatibility page only.
+
+
+RC5 also routes native EC search results through optionsNavigation, preserving the product menu. The RC4 tooltip implementation and API1 remain unchanged; its first native user check without capture was positive. Product CI pins to RC4 are reproducible reviewed inputs, not an upper runtime version limit. Full configuration/font/combat acceptance is still pending.

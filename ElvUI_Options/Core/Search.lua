@@ -76,7 +76,12 @@ end
 
 function C:Search_ButtonFunc()
 	if self.option then
-		E.Libs.AceConfigDialog:SelectGroup("ElvUI", strsplit(",", self.option.location))
+		local navigation = E.Mortoize and E.Mortoize.SelectOptionsPath
+		if type(navigation) == "function" then
+			navigation(E.Mortoize, strsplit(",", self.option.location))
+		else
+			E.Libs.AceConfigDialog:SelectGroup("ElvUI", strsplit(",", self.option.location))
+		end
 	end
 end
 
