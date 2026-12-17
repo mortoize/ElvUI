@@ -1,6 +1,6 @@
 # ElvUI7 candidate compatibility
 
-Core feature candidate: **2026.12.17-Mortoize-RC2**, build **2026.12.17-Mortoize-ElvUI7-RC2**.
+Core feature candidate: **2026.12.17-Mortoize-RC3**, build **2026.12.17-Mortoize-ElvUI7-RC3**.
 It targets original WotLK 3.3.5a (12340 / Interface 30300), Lua 5.1 and LuaJIT.
 
 When using ElvUI, install all three directories from the same Mortoize ElvUI

@@ -28,6 +28,47 @@ def load(engine):
  v.execute((ROOT/'ElvUI/Core/Mortoize/TooltipDiagnostics.lua').read_text('utf-8-sig'))
  return v
 class TooltipDiagnostics(unittest.TestCase):
+ def test_export_constructs_named_template_and_runs_actual_scroll_range_callback(self):
+  for engine in [Lua51,LuaJIT]:
+   v=engine(unpack_returned_tuples=True)
+   for name in ['native335.lua','widget_host.lua','scroll_range335.lua']:
+    v.execute((ROOT/'Development/Fixtures'/name).read_text('utf-8-sig'))
+   v.execute('''
+    floor=math.floor;E.Mortoize={};E.RegisterChatCommand=nil
+    local original=CreateFrame
+    function CreateFrame(kind,name,parent,template)
+     local f=original(kind,name,parent,template)
+     if template=='UIPanelScrollFrameTemplate' then
+      -- A native anonymous template reaches the same failing callback.
+      f.rangeCallback=ScrollFrame_OnScrollRangeChanged
+      if name then
+       f.ScrollBar=original('Slider',name..'ScrollBar',f)
+       f.ScrollBar:SetMinMaxValues(0,0);f.ScrollBar:SetValue(0)
+       for _,suffix in ipairs({'ScrollDownButton','ScrollUpButton','ThumbTexture'})do original('Button',name..'ScrollBar'..suffix,f)end
+      end
+     end
+     return f
+    end
+    function E:GetModule()return nil end
+    local methods=getmetatable(UIParent).__index
+    function methods:GetVerticalScrollRange()return 480 end
+    local originalChild=methods.SetScrollChild
+    function methods:SetScrollChild(child)
+     originalChild(self,child)
+     if self.rangeCallback then self.rangeCallback(self,0,480)end
+    end
+    local anonymous={GetName=function()return nil end}
+    assert(not pcall(ScrollFrame_OnScrollRangeChanged,anonymous,0,480))
+   ''')
+   v.execute((ROOT/'ElvUI/Core/Mortoize/TooltipDiagnostics.lua').read_text('utf-8-sig'))
+   v.execute('''
+    E.Mortoize.TooltipDiagnostics:Export()
+    local scroll=assert(MortoizeTooltipGeometryScroll)
+    for _,range in ipairs({0,80,480,0})do ScrollFrame_OnScrollRangeChanged(scroll,0,range)end
+    assert(scroll.ScrollBar:GetName()=='MortoizeTooltipGeometryScrollScrollBar')
+    assert(scroll.ScrollBar.minimum==0 and scroll.ScrollBar.maximum==0)
+    E.Mortoize.TooltipDiagnostics:Export() -- reuse, no duplicate named frame
+   ''')
  def test_disabled_has_no_geometry_reads_and_capture_is_bounded_transient(self):
   for engine in [Lua51,LuaJIT]:
    v=load(engine);v.execute('''

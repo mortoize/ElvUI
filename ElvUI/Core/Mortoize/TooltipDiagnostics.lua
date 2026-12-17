@@ -97,7 +97,7 @@ function D:Export()
   window=CreateFrame('Frame',nil,UIParent);self.window=window
   window:SetSize(680,480);window:SetPoint('CENTER');window:SetFrameStrata('DIALOG');window:SetTemplate('Transparent')
   local close=CreateFrame('Button',nil,window,'UIPanelCloseButton');close:SetPoint('TOPRIGHT');close:SetScript('OnClick',function()window:Hide()end)
-  local scroll=CreateFrame('ScrollFrame',nil,window,'UIPanelScrollFrameTemplate')
+  local scroll=CreateFrame('ScrollFrame','MortoizeTooltipGeometryScroll',window,'UIPanelScrollFrameTemplate')
   scroll:SetPoint('TOPLEFT',16,-32);scroll:SetPoint('BOTTOMRIGHT',-34,16)
   local edit=CreateFrame('EditBox',nil,scroll);edit:SetMultiLine(true);edit:SetAutoFocus(false);edit:SetFontObject(GameFontHighlightSmall)
   edit:SetWidth(620);edit:SetScript('OnEscapePressed',function(self)self:ClearFocus();window:Hide()end)
