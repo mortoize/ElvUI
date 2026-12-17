@@ -34,5 +34,7 @@
 	<Script file='ModuleCopy.lua'/>
 	<Script file='Tags.lua'/>
 	<Script file='..\Mortoize\Base.lua'/>
+	<Script file='..\Mortoize\OptionsNavigation.lua'/>
+	<Script file='..\Mortoize\TooltipDiagnostics.lua'/>
 	<Script file='..\Mortoize\WorldScan.lua'/>
 </Ui>

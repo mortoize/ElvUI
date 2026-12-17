@@ -1,6 +1,6 @@
 # ElvUI7 candidate compatibility
 
-Core feature candidate: **2026.12.16-Mortoize-RC4**, build **2026.12.16-Mortoize-ElvUI7-RC4**.
+Core feature candidate: **2026.12.17-Mortoize-RC1**, build **2026.12.17-Mortoize-ElvUI7-RC1**.
 It targets original WotLK 3.3.5a (12340 / Interface 30300), Lua 5.1 and LuaJIT.
 
 When using ElvUI, install all three directories from the same Mortoize ElvUI
@@ -55,3 +55,17 @@ registers the actual nameplate/chat-bubble consumers on both Lua engines.
 No pre-created Mortoize table masks a missing provider. API/schema versions are
 unchanged; reviewed DTBars2 RC2, MerfinUI RC2, MerfinPlus RC1 and other companion
 RC1 packages remain compatible. Install all three core directories from RC4.
+
+## Configuration navigation and tooltip diagnostics
+
+`E:MortoizeOpenOptions(path)` accepts the existing comma-separated string or an
+array of group keys. Mortoize API1 now advertises additive `optionsNavigation=1`.
+Deep links retain the product tree under ElvUI7's hidden root; native tabs,
+select groups, plugin contributions and legacy tree hosts retain their behavior.
+Unknown/non-group paths reject before selection. The global Dialog is unchanged.
+
+The optional `/mtip start` command records at most 24 geometry-only samples over
+30 seconds. Hover a unit/item, then use `/mtip export` to copy the transient
+report. `/mtip stop` cancels capture. It exports no tooltip text, player names,
+GUIDs, item links, Notes or SavedVariables and changes no tooltip geometry.
+It is disabled by default; native geometry/root-cause acceptance is pending.

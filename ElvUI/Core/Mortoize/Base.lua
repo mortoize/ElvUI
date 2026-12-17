@@ -30,15 +30,23 @@ function M:CheckOptionsRoot()
  return true
 end
 function M:OpenOptions(path)
+ if path ~= nil and type(path) ~= 'string' and type(path) ~= 'table' then return false, 'invalid-path' end
+ if type(path) == 'table' then
+  local copy = {}; for i, key in ipairs(path) do copy[i] = key end; path = copy
+ end
  if InCombatLockdown() then self.pendingOptions = path or ''; return false, 'combat' end
  if not self:CheckOptionsRoot() then return false, 'mixed-build' end
  local dialog = E.Libs.AceConfigDialog
  if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) then
-  E:ToggleOptions(path)
+  E:ToggleOptions()
   dialog = E.Libs.AceConfigDialog
  end
  if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) then return false, 'unavailable' end
- if path and path ~= '' then dialog:SelectGroup('ElvUI', strsplit(',', path)) end
+ if path and path ~= '' then
+  local nodes = type(path) == 'table' and path or {strsplit(',', path)}
+  if self.SelectOptionsPath then return self:SelectOptionsPath(unpack(nodes)) end
+  dialog:SelectGroup('ElvUI', unpack(nodes))
+ end
  return true
 end
 function E:MortoizeOpenOptions(path) return M:OpenOptions(path) end
@@ -47,6 +55,7 @@ function E:ToggleOptionsUI(...) return E:ToggleOptions(...) end
 function M:GetCapabilities()
  local out = { api = 1, profileFamily = self.profileFamily }
  if type(E.MortoizeOpenOptions) == 'function' then out.optionsOpen = 1 end
+ if type(self.SelectOptionsPath) == 'function' then out.optionsNavigation = 1 end
  local gui = E.Libs and E.Libs.AceGUI
  if gui and gui:GetWidgetVersion('EditBox-ElvUI') and gui:GetWidgetVersion('MultiLineEditBox-ElvUI') and gui:GetWidgetVersion('Slider-ElvUI') then out.nativeWidgets = 1 end
  if self.ProfileMigration and self.ProfileMigration.Stage then out.profileMigration = 1 end
