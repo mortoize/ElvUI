@@ -8,6 +8,7 @@ and explicit fractional fonts, replacement styling and profile refresh are kept.
 
 Actual Enhanced chat-event -> core SkinBubble -> FontTemplate regressions cover
 the reported tuple, font replacement on/off, pool reuse, skin modes and refresh.
-Source and actual ZIP gates run on Lua5.1 and LuaJIT. Native verification of this
-new candidate is pending. Install all three roots together. Enhanced does not
+Source and actual ZIP gates run on Lua5.1 and LuaJIT. The user accepted this
+candidate for own-base integration on 2026-12-18; exhaustive native render, raid
+and performance verification is not claimed. Install all three roots together. Enhanced does not
 need a new package. See COMPATIBILITY.md.

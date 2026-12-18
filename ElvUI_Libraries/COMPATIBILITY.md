@@ -1,8 +1,8 @@
-# ElvUI7 compatibility — chat-bubble font fix candidate
+# ElvUI7 compatibility — accepted chat-bubble font fix
 
 Original WotLK 3.3.5a / build 12340 / Interface 30300; Lua 5.1 and LuaJIT.
 
-Current maintenance candidate: **2026.12.18-Mortoize-RC1**. The RC6 release table below
+Current maintenance release: **2026.12.18-Mortoize-RC1**. The RC6 release table below
 records the accepted base; its companion packages remain API-compatible.
 The upstream core version remains **7.01**. Maintained core package:
 **2026.12.18-Mortoize-RC1**; Mortoize API **1**, optional
@@ -107,7 +107,9 @@ and later UpdateFontTemplates refresh behavior are retained. Profile and private
 settings are not rewritten. Existing Enhanced packages need no companion update;
 the actual accepted Enhanced event, creation and pool paths are regression-tested
 against the new core. The read-only peer fixture is test-only, not an installer
-payload. Native game verification of this new fix remains pending.
+payload. The user accepted this candidate for own-base integration on
+2026-12-18. Native C/render and exhaustive raid/combat/performance verification
+are not claimed.
 
 Install all three core directories from this candidate together; native version
 7.01, Mortoize API1 and optional capability versions remain unchanged.
