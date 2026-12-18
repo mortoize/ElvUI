@@ -573,6 +573,10 @@ local function StripTexts(object, kill, zero)
 	StripType(STRIP_FONT, object, kill, zero)
 end
 
+local function ValidFontSize(size)
+	return type(size) == "number" and size >= 1 and size < math.huge
+end
+
 local function FontTemplate(fs, font, size, style, skip)
 	if not skip then -- ignore updates from UpdateFontTemplates
 		fs.font, fs.fontSize, fs.fontStyle = font, size, style
@@ -582,9 +586,14 @@ local function FontTemplate(fs, font, size, style, skip)
 	if not style then
 		style = E.db.general.fontStyle or P.general.fontStyle
 	end
-	if not size or size <= 0 or size ~= size then
+	-- A new companion chat-bubble FontString can report an uninitialized,
+	-- tiny positive GetFont height. Validate profile fallbacks as well.
+	if not ValidFontSize(size) then
 		size = E.db.general.fontSize or P.general.fontSize
-	end -- reject 0, negative and NaN sizes
+		if not ValidFontSize(size) then
+			size = P.general.fontSize
+		end
+	end
 	if style == "NONE" then
 		style = ""
 	end -- none isnt a real style

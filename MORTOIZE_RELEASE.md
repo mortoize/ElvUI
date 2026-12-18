@@ -1,14 +1,13 @@
-# ElvUI 2026.12.17-Mortoize-RC7
+# ElvUI 2026.12.18-Mortoize-RC1
 
-Accepted fix for the two Swatter regressions observed after the ElvUI7 migration:
-ordinary popup Frames no longer receive tooltip-only scripts, and threat colors
-work with the native numeric oUF palette when UnitFrames is disabled. The related
-reactioncolor tag preserves the same palette and configured colors. Missing or
-invalid colors fall back to neutral without changing profiles or palette owners.
+Fix the invalid fontHeight raised when Enhanced creates a chat-bubble FontString
+without an initialized font and the core inherits its tiny positive GetFont size.
+FontTemplate rejects subpixel, non-numeric and non-finite sizes; it uses a valid
+profile size or the original default without changing saved settings. Valid native
+and explicit fractional fonts, replacement styling and profile refresh are kept.
 
-Native threat values, role/status rules and the accepted tooltip geometry
-finalization are retained. The generic popup skin remains operational.
-Source and actual ZIP gates cover both Lua5.1 and LuaJIT. The user accepted the
-installed fixes on 2026-12-17. This numbered RC does not claim exhaustive raid,
-combat or performance acceptance. Install all three core roots from this package.
-See COMPATIBILITY.md.
+Actual Enhanced chat-event -> core SkinBubble -> FontTemplate regressions cover
+the reported tuple, font replacement on/off, pool reuse, skin modes and refresh.
+Source and actual ZIP gates run on Lua5.1 and LuaJIT. Native verification of this
+new candidate is pending. Install all three roots together. Enhanced does not
+need a new package. See COMPATIBILITY.md.

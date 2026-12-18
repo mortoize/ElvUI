@@ -1,11 +1,11 @@
-# ElvUI7 compatibility — accepted maintenance release
+# ElvUI7 compatibility — chat-bubble font fix candidate
 
 Original WotLK 3.3.5a / build 12340 / Interface 30300; Lua 5.1 and LuaJIT.
 
-Current maintenance release: **2026.12.17-Mortoize-RC7**. The RC6 release table below
+Current maintenance candidate: **2026.12.18-Mortoize-RC1**. The RC6 release table below
 records the accepted base; its companion packages remain API-compatible.
 The upstream core version remains **7.01**. Maintained core package:
-**2026.12.17-Mortoize-RC6**; Mortoize API **1**, optional
+**2026.12.18-Mortoize-RC1**; Mortoize API **1**, optional
 `optionsNavigation=1` and `tooltipLayout=1`.
 
 Install `ElvUI`, `ElvUI_Libraries` and `ElvUI_Options` together from the same
@@ -93,3 +93,21 @@ exercise strict native script capability, the actual popup skin callbacks and
 the actual oUF color producer on Lua5.1 and LuaJIT. The user accepted the installed RC7 fixes on 2026-12-17. This numbered RC
 does not claim exhaustive raid/combat/performance acceptance. Install the three
 RC7 core directories together.
+
+
+## 2026.12.18 RC1: uninitialized chat-bubble font height
+
+Enhanced can create a FontString without a font object before calling the core
+SkinBubble. With Replace Font off, its GetFont height can be an uninitialized
+tiny positive number, which passed the old non-positive/NaN guard and reached
+native SetFont. The core FontTemplate now accepts numeric, finite heights of at
+least one UI unit, otherwise using a valid profile size or the default size.
+Valid explicit fractional sizes, inherited native fonts, replacement font/style
+and later UpdateFontTemplates refresh behavior are retained. Profile and private
+settings are not rewritten. Existing Enhanced packages need no companion update;
+the actual accepted Enhanced event, creation and pool paths are regression-tested
+against the new core. The read-only peer fixture is test-only, not an installer
+payload. Native game verification of this new fix remains pending.
+
+Install all three core directories from this candidate together; native version
+7.01, Mortoize API1 and optional capability versions remain unchanged.
