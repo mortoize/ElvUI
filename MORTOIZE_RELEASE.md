@@ -1,14 +1,13 @@
-# ElvUI 2026.12.18-Mortoize-RC1
+# ElvUI 2026.12.18-Mortoize-RC2
 
-Fix the invalid fontHeight raised when Enhanced creates a chat-bubble FontString
-without an initialized font and the core inherits its tiny positive GetFont size.
-FontTemplate rejects subpixel, non-numeric and non-finite sizes; it uses a valid
-profile size or the original default without changing saved settings. Valid native
-and explicit fractional fonts, replacement styling and profile refresh are kept.
+Fix the nil item-quality comparison when opening the native Inspect paper doll
+before GetItemInfo has cached an equipped item. Unknown items use the default
+border. A single pending retry per slot, limited to ten delayed reads, applies
+quality once available; native later updates still recover after the budget.
+Unit/GUID/slot/item identity and window/tab hide checks invalidate stale work.
+No extra inspect requests, shared inspect queue or saved settings are introduced.
 
-Actual Enhanced chat-event -> core SkinBubble -> FontTemplate regressions cover
-the reported tuple, font replacement on/off, pool reuse, skin modes and refresh.
-Source and actual ZIP gates run on Lua5.1 and LuaJIT. The user accepted this
-candidate for own-base integration on 2026-12-18; exhaustive native render, raid
-and performance verification is not claimed. Install all three roots together. Enhanced does not
-need a new package. See COMPATIBILITY.md.
+Tests exercise the actual original 3.3.5a paper-doll callbacks, the complete core
+skin callback and the real E:Delay queue on Lua5.1/LuaJIT. Native verification
+and user acceptance of this new candidate are pending. Install all three roots
+together; companion updates are not required. See COMPATIBILITY.md.

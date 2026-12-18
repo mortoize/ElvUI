@@ -1,11 +1,11 @@
-# ElvUI7 compatibility — accepted chat-bubble font fix
+# ElvUI7 compatibility — inspect cache fix candidate
 
 Original WotLK 3.3.5a / build 12340 / Interface 30300; Lua 5.1 and LuaJIT.
 
-Current maintenance release: **2026.12.18-Mortoize-RC1**. The RC6 release table below
+Current maintenance candidate: **2026.12.18-Mortoize-RC2**. The RC6 release table below
 records the accepted base; its companion packages remain API-compatible.
 The upstream core version remains **7.01**. Maintained core package:
-**2026.12.18-Mortoize-RC1**; Mortoize API **1**, optional
+**2026.12.18-Mortoize-RC2**; Mortoize API **1**, optional
 `optionsNavigation=1` and `tooltipLayout=1`.
 
 Install `ElvUI`, `ElvUI_Libraries` and `ElvUI_Options` together from the same
@@ -113,3 +113,25 @@ are not claimed.
 
 Install all three core directories from this candidate together; native version
 7.01, Mortoize API1 and optional capability versions remain unchanged.
+
+
+## 2026.12.18 RC2: uncached item quality in the native Inspect skin
+
+Missing GetItemInfo quality is no longer compared with a number. The slot uses
+the existing default border until quality is cached, then retains the original
+quality > 1 color rule. Native updates coalesce into one pending retry per slot;
+a maximum of ten delayed reads at nominal 0.1-second intervals prevents endless
+polling. Exhausted slots can still color on a later native inventory update.
+Each retry checks the inspect unit, GUID, slot and item identity. Closing Inspect
+or hiding the paper-doll tab invalidates pending requests; old callbacks cannot
+write over a new request. No new NotifyInspect/ClearInspectPlayer calls, shared
+inspect queues, stored data or protocols are introduced.
+
+Actual original 3.3.5a paper-doll show/update/inventory-event callbacks, the whole
+skin initialization and the real core Delay queue are regression-tested on both
+Lua engines. Cache arrival, empty/low-quality slots, bounded retries, duplicate
+updates, target/GUID/item/slot changes, hide/reopen and independent slots are
+covered. The native UI reference fixture is development-only. This is an offline
+candidate; new native-client verification and user acceptance remain pending.
+Install all three core roots together. Native 7.01, API1 and optional capability
+versions remain unchanged; InspectData and other companions need no new package.

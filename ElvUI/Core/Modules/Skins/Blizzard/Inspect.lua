@@ -7,6 +7,7 @@ local unpack = unpack
 --WoW API / Variables
 local GetInventoryItemID = GetInventoryItemID
 local GetItemInfo = GetItemInfo
+local UnitGUID = UnitGUID
 
 S:AddCallbackForAddon("Blizzard_InspectUI", "Skin_Blizzard_InspectUI", function()
 	if not E.private.skins.blizzard.enable or not E.private.skins.blizzard.inspect then
@@ -74,30 +75,74 @@ S:AddCallbackForAddon("Blizzard_InspectUI", "Skin_Blizzard_InspectUI", function(
 
 	local styleButton
 	do
-		local function awaitCache(button)
-			if InspectFrame.unit then
-				styleButton(button)
+		local cacheRetries = {}
+		local maxCacheRetries = 10
+
+		local function awaitCache(button, request)
+			if cacheRetries[button] ~= request then
+				return
 			end
+
+			request.waiting = false
+			local unit = InspectFrame.unit
+			if not InspectFrame:IsShown() or not InspectPaperDollFrame:IsShown() or not unit or unit ~= request.unit
+				or UnitGUID(unit) ~= request.guid or button:GetID() ~= request.slot
+				or not button.hasItem or GetInventoryItemID(unit, request.slot) ~= request.itemID then
+				cacheRetries[button] = nil
+				return
+			end
+
+			styleButton(button)
 		end
 
 		styleButton = function(button)
-			if button.hasItem then
-				local itemID = GetInventoryItemID(InspectFrame.unit, button:GetID())
+			local unit, slot = InspectFrame.unit, button:GetID()
+			if unit and button.hasItem then
+				local itemID = GetInventoryItemID(unit, slot)
 				if itemID then
 					local _, _, quality = GetItemInfo(itemID)
 
-					if not quality and quality > 1 then
-						E:Delay(0.1, awaitCache, button)
+					if quality == nil then
+						-- An uncached item has no quality yet. Clear the previous
+						-- item's color and retry only this visible inspect snapshot.
+						button.backdrop:SetBackdropBorderColor(unpack(E.media.bordercolor))
+						local guid = UnitGUID(unit)
+						if not InspectFrame:IsShown() or not InspectPaperDollFrame:IsShown() or not guid then
+							cacheRetries[button] = nil
+							return
+						end
+
+						local request = cacheRetries[button]
+						if not request or request.unit ~= unit or request.guid ~= guid
+							or request.slot ~= slot or request.itemID ~= itemID then
+							request = { unit = unit, guid = guid, slot = slot, itemID = itemID, attempts = 0 }
+							cacheRetries[button] = request
+						end
+
+						-- Coalesce native refreshes and allow ten delayed reads;
+						-- a later native update can still apply cached data.
+						if not request.waiting and request.attempts < maxCacheRetries then
+							request.attempts = request.attempts + 1
+							request.waiting = E:Delay(0.1, awaitCache, button, request)
+						end
 						return
-					elseif quality and quality > 1 then
+					elseif type(quality) == "number" and quality > 1 then
+						cacheRetries[button] = nil
 						button.backdrop:SetBackdropBorderColor(E:GetItemQualityColor(quality))
 						return
 					end
 				end
 			end
 
+			cacheRetries[button] = nil
 			button.backdrop:SetBackdropBorderColor(unpack(E.media.bordercolor))
 		end
+
+		local function clearCacheRetries()
+			wipe(cacheRetries)
+		end
+		InspectFrame:HookScript("OnHide", clearCacheRetries)
+		InspectPaperDollFrame:HookScript("OnHide", clearCacheRetries)
 	end
 
 	hooksecurefunc("InspectPaperDollItemSlotButton_Update", styleButton)
