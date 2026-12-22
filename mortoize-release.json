@@ -2,8 +2,8 @@
   "schema": 1,
   "addon": "ElvUI",
   "repository": "mortoize/ElvUI",
-  "version": "2026.12.18-Mortoize-RC2",
-  "asset": "ElvUI-2026.12.18-Mortoize-RC2.zip",
+  "version": "2026.12.22-Mortoize-RC1",
+  "asset": "ElvUI-2026.12.22-Mortoize-RC1.zip",
   "roots": [
     "ElvUI",
     "ElvUI_Libraries",

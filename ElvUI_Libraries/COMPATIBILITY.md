@@ -1,11 +1,11 @@
-# ElvUI7 compatibility — inspect cache fix candidate
+# ElvUI7 compatibility — inspect cache fix release
 
 Original WotLK 3.3.5a / build 12340 / Interface 30300; Lua 5.1 and LuaJIT.
 
-Current maintenance candidate: **2026.12.18-Mortoize-RC2**. The RC6 release table below
+Current maintenance release: **2026.12.22-Mortoize-RC1**. The RC6 release table below
 records the accepted base; its companion packages remain API-compatible.
 The upstream core version remains **7.01**. Maintained core package:
-**2026.12.18-Mortoize-RC2**; Mortoize API **1**, optional
+**2026.12.22-Mortoize-RC1**; Mortoize API **1**, optional
 `optionsNavigation=1` and `tooltipLayout=1`.
 
 Install `ElvUI`, `ElvUI_Libraries` and `ElvUI_Options` together from the same
@@ -132,6 +132,8 @@ skin initialization and the real core Delay queue are regression-tested on both
 Lua engines. Cache arrival, empty/low-quality slots, bounded retries, duplicate
 updates, target/GUID/item/slot changes, hide/reopen and independent slots are
 covered. The native UI reference fixture is development-only. This is an offline
-candidate; new native-client verification and user acceptance remain pending.
+regression result. The user accepted this fix for own-base integration and
+versioned release on 2026-12-22. Native render and exhaustive raid/combat
+verification remain separate.
 Install all three core roots together. Native 7.01, API1 and optional capability
 versions remain unchanged; InspectData and other companions need no new package.

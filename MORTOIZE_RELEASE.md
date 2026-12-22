@@ -1,4 +1,4 @@
-# ElvUI 2026.12.18-Mortoize-RC2
+# ElvUI 2026.12.22-Mortoize-RC1
 
 Fix the nil item-quality comparison when opening the native Inspect paper doll
 before GetItemInfo has cached an equipped item. Unknown items use the default
@@ -9,5 +9,6 @@ No extra inspect requests, shared inspect queue or saved settings are introduced
 
 Tests exercise the actual original 3.3.5a paper-doll callbacks, the complete core
 skin callback and the real E:Delay queue on Lua5.1/LuaJIT. Native verification
-and user acceptance of this new candidate are pending. Install all three roots
+remains separate. The user accepted the existing fix for own-fork integration
+and versioned release on 2026-12-22. Install all three roots
 together; companion updates are not required. See COMPATIBILITY.md.
