@@ -113,7 +113,7 @@ function E:DropDown(list, frame, width, height, padding, xOffset, yOffset)
 end
 
 local function CreateSecurePromoteButton(name, role)
-	local button = CreateFrame("Button", name, E.UIParent, "SecureActionButtonTemplate")
+	local button = CreateFrame("Button", name, E.UIParent, "SecureActionButtonTemplate,SecureHandlerStateTemplate")
 	button:SetFrameStrata("TOOLTIP")
 	button:Hide()
 
@@ -121,17 +121,22 @@ local function CreateSecurePromoteButton(name, role)
 	button:SetAttribute("unit", "target")
 	button:SetAttribute("action", "toggle")
 
-	button:RegisterEvent("PLAYER_REGEN_DISABLED")
-	button:RegisterEvent("PLAYER_REGEN_ENABLED")
-
-	button.role = role
+	-- SecureActionButtonTemplate owns OnClick. Replaying UnitPopup's click
+	-- would run SetPartyAssignment a second time from insecure Lua.
+	button:SetScript("PostClick", function()
+		_G.CloseDropDownMenus()
+	end)
+	button:SetAttribute("_onstate-combat", [[
+		if newstate == "1" then self:Hide() end
+	]])
+	_G.RegisterStateDriver(button, "combat", "[combat] 1; 0")
 
 	return button
 end
 
 local function CopyScript(scriptName, sourceButton, targetButton)
 	local originalScript = sourceButton:GetScript(scriptName)
-	targetButton:SetScript(scriptName, function(...)
+	targetButton:SetScript(scriptName, function(_, ...)
 		if originalScript then
 			originalScript(sourceButton, ...)
 		end
@@ -139,24 +144,18 @@ local function CopyScript(scriptName, sourceButton, targetButton)
 end
 
 local function SetButton(unit, button, newButton)
+	newButton:ClearAllPoints()
 	newButton:SetAllPoints(button)
-	newButton:SetAttribute("unit", unit or "target")
+	newButton:SetAttribute("unit", unit)
 
 	CopyScript("OnEnter", button, newButton)
 	CopyScript("OnLeave", button, newButton)
-	CopyScript("OnClick", button, newButton)
 
 	newButton:SetScript("OnMouseDown", function()
 		button:SetButtonState("PUSHED")
 	end)
 	newButton:SetScript("OnMouseUp", function()
 		button:SetButtonState("NORMAL")
-	end)
-
-	newButton:SetScript("OnEvent", function(self, event)
-		local isDisabled = event == "PLAYER_REGEN_DISABLED"
-		self:SetAttribute("type", isDisabled and nil or self.role)
-		button:SetAlpha(isDisabled and 0.5 or 1)
 	end)
 
 	newButton:Show()
@@ -175,14 +174,25 @@ hooksecurefunc("UnitPopup_OnClick", function(self)
 	RefreshDropdown(self.value)
 end)
 
-hooksecurefunc("UnitPopup_ShowMenu", function(_, _, unit)
+hooksecurefunc("UnitPopup_ShowMenu", function(menu, _, unit)
 	if _G.UIDROPDOWNMENU_MENU_LEVEL ~= 1 then
 		return
 	end
 
+	if _G.InCombatLockdown() then return end
+	secureTankButton:Hide()
+	secureAssistButton:Hide()
+	if not (IsPartyLeader() or IsRaidOfficer()) then return end
+
+	-- The raid roster menu can supply only an index. Never substitute target.
+	if not unit and menu and menu.which == "RAID" and type(menu.userData) == "number" then
+		unit = "raid"..menu.userData
+	end
+	if not unit or not _G.UnitExists(unit) then return end
 	for i = 1, _G.UIDROPDOWNMENU_MAXBUTTONS do
 		local button = _G["DropDownList1Button" .. i]
-		if button and button:IsShown() then
+		local enabled = button and button:IsShown() and button:IsEnabled()
+		if enabled and enabled ~= 0 then
 			if button.value == "RAID_MAINTANK" then
 				SetButton(unit, button, secureTankButton)
 			elseif button.value == "RAID_MAINASSIST" then
@@ -194,7 +204,7 @@ end)
 
 hooksecurefunc("UnitPopup_HideButtons", function()
 	local dropdownMenu = _G.UIDROPDOWNMENU_INIT_MENU
-	if dropdownMenu.which ~= "RAID" or not (IsPartyLeader() or IsRaidOfficer()) then
+	if not dropdownMenu or type(dropdownMenu.userData) ~= "number" or dropdownMenu.which ~= "RAID" or not (IsPartyLeader() or IsRaidOfficer()) then
 		return
 	end
 
@@ -209,6 +219,7 @@ hooksecurefunc("UnitPopup_HideButtons", function()
 end)
 
 _G.DropDownList1:HookScript("OnHide", function()
+	if _G.InCombatLockdown() then return end
 	secureTankButton:Hide()
 	secureAssistButton:Hide()
 end)

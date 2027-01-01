@@ -1,11 +1,11 @@
-# ElvUI7 compatibility — inspect cache fix release
+# ElvUI7 compatibility — secure raid assignment release
 
 Original WotLK 3.3.5a / build 12340 / Interface 30300; Lua 5.1 and LuaJIT.
 
-Current maintenance release: **2026.12.22-Mortoize-RC1**. The RC6 release table below
+Current maintenance release: **2027.01.01-Mortoize-RC1**. The RC6 release table below
 records the accepted base; its companion packages remain API-compatible.
 The upstream core version remains **7.01**. Maintained core package:
-**2026.12.22-Mortoize-RC1**; Mortoize API **1**, optional
+**2027.01.01-Mortoize-RC1**; Mortoize API **1**, optional
 `optionsNavigation=1` and `tooltipLayout=1`.
 
 Install `ElvUI`, `ElvUI_Libraries` and `ElvUI_Options` together from the same

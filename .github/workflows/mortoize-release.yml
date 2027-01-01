@@ -2,7 +2,7 @@ name: Mortoize maintenance installer
 on:
   push:
     branches: [master, "feature/**", "fix/**"]
-    tags: ['v2026.*']
+    tags: ['v2026.*', 'v2027.*']
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,7 +29,7 @@ jobs:
           name: maintenance-installer
           path: dist/*
   publish:
-    if: startsWith(github.ref, 'refs/tags/v2026.')
+    if: startsWith(github.ref, 'refs/tags/v2026.') || startsWith(github.ref, 'refs/tags/v2027.')
     needs: validate
     runs-on: ubuntu-latest
     permissions:
